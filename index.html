@@ -1090,7 +1090,8 @@
 
   // ユーザー操作で初めて音声を有効にし、短い周波数変化で水滴とベルの音を作る。
   var soundButton=document.getElementById('btn-sound');
-  var soundOn=readJson('takodori-sound')!==false;
+  var soundPreference=readJson('takodori-sound');
+  var soundOn=soundPreference!==false;
   var audioCtx=null;
   function updateSoundButton(){
     soundButton.setAttribute('aria-label',lang==='en'?'Sound effects':'効果音');
@@ -1098,31 +1099,66 @@
     soundButton.title=lang==='en'?(soundOn?'Mute':'Enable sound'):(soundOn?'消音する':'効果音を出す');
   }
   updateSoundButton();
+  // 明示的にオンにしたときだけ、対応するSafariでメディア再生用の音声経路を使う。
+  function setAudioRoute(type){
+    try{ if(navigator.audioSession) navigator.audioSession.type=type; }catch(e){}
+  }
+  function stopAudio(){
+    if(audioCtx){
+      audioCtx.close().catch(function(){});
+      audioCtx=null;
+    }
+    setAudioRoute('auto');
+  }
   soundButton.onclick=function(){
     soundOn=!soundOn;
+    soundPreference=soundOn;
     writeJson('takodori-sound',soundOn);
     updateSoundButton();
-    if(soundOn) playEffect('pick');
-    else if(audioCtx){ audioCtx.close().catch(function(){}); audioCtx=null; }
+    if(soundOn) playEffect('test');
+    else stopAudio();
   };
-  function playEffect(kind,combo){
+  function audioFailed(ctx){
+    if(ctx!==audioCtx||!soundOn) return;
+    stopAudio();
+    soundOn=false;
+    updateSoundButton();
+    toast(lang==='en'?'Tap the speaker to retry sound':'音声を再試行するにはスピーカーをタップ');
+  }
+  async function playEffect(kind,combo){
+    if(!soundOn) return;
     var Audio=window.AudioContext||window.webkitAudioContext;
-    if(!soundOn||!Audio) return;
+    var ctx=audioCtx;
     try{
-      if(!audioCtx) audioCtx=new Audio();
-      if(audioCtx.state!=='running') audioCtx.resume().catch(function(){});
-      var now=audioCtx.currentTime;
+      if(!ctx||ctx.state==='closed'){
+        if(soundPreference===true) setAudioRoute('playback');
+        ctx=audioCtx=new Audio();
+      }
+      // Safariでは復帰直後に短い効果音が終わらないよう、再開してから時刻を決める。
+      if(ctx.state!=='running'){
+        var timeout=setTimeout(function(){
+          if(ctx.state!=='running') audioFailed(ctx);
+        },2000);
+        try{ await ctx.resume(); }finally{ clearTimeout(timeout); }
+        if(ctx!==audioCtx||!soundOn) return;
+        if(ctx.state!=='running'){ audioFailed(ctx); return; }
+      }
+      var now=ctx.currentTime+.015;
       function pop(start,end,delay,duration,volume){
-        var osc=audioCtx.createOscillator(), gain=audioCtx.createGain(), t=now+delay;
+        var osc=ctx.createOscillator(), gain=ctx.createGain(), t=now+delay;
         osc.frequency.setValueAtTime(start,t);
         osc.frequency.exponentialRampToValueAtTime(end,t+duration*.32);
         gain.gain.setValueAtTime(0,t);
         gain.gain.linearRampToValueAtTime(volume,t+.006);
         gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start(t);
         osc.stop(t+duration);
+      }
+      if(kind==='test'){
+        pop(480,740,0,.23,.15);
+        pop(720,980,.13,.32,.12);
       }
       if(kind==='pick') pop(360,670,0,.085,.075);
       if(kind==='blocked') pop(240,135,0,.14,.09);
@@ -1137,7 +1173,7 @@
       if(kind==='clear'){
         [520,780,1040,1560].forEach(function(hz,i){ pop(hz*.97,hz,i*.055,.85,.09); });
       }
-    }catch(e){ /* 音声を使えない環境でもプレイを続ける。 */ }
+    }catch(e){ audioFailed(ctx); }
   }
 
   // ---- interaction ----
