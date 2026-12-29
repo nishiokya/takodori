@@ -3,7 +3,7 @@
   index.html は単一ファイルで canonical を https://takodori.tanishi.de/ に固定しているため、
   ?lang=en / ?theme=... のパラメータURLを列挙しても Google には
   「代替ページ（適切な canonical タグあり）」として除外される。
-  実体のあるURLは1件だけなので、ここも1件に絞る。
+  パラメータURLは載せず、実体のあるページ（トップと読み物の /rules/ /tips/ /mahjong/）だけを載せる。
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -11,5 +11,23 @@
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://takodori.tanishi.de/rules/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://takodori.tanishi.de/tips/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://takodori.tanishi.de/mahjong/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

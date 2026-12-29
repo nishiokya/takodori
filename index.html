@@ -617,6 +617,17 @@
         </details>
       </section>
 
+      <p id="guide-links">
+        くわしい読み物：<a href="/rules/">二角どりのルール（図解）</a>・<a href="/tips/">攻略のコツ8つ</a>・<a href="/mahjong/">麻雀牌の種類と見分け方</a>
+      </p>
+
+      <p id="other-works">
+        作った人の別サイト：全国のポケふた（ポケモンマンホール）を調べる
+        <a href="https://data.pokefuta.com/?utm_source=takodori&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">ポケふた図鑑</a>・写真と訪問記録を残す
+        <a href="https://pokefuta.com/?utm_source=takodori&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">ポケふた写真館</a>、開発ブログは
+        <a href="https://mookie.hatenablog.com/" target="_blank" rel="noopener">はてなブログ</a>。
+      </p>
+
       <p>
         詳しい機能や盤面コードについては
         <a href="https://github.com/nishiokya/takodori/blob/main/README.md" target="_blank" rel="noopener">README</a>
@@ -707,6 +718,8 @@
       ['Can I save a game in progress?','Yes. Your board, score, and elapsed time are saved automatically in this browser so you can continue later.']
     ];
     details.forEach(function(d,i){ d.querySelector('summary').textContent=faq[i][0]; d.querySelector('p').textContent=faq[i][1]; });
+    document.getElementById('guide-links').innerHTML='Guides (in Japanese): <a href="/rules/">rules with diagrams</a>, <a href="/tips/">8 strategy tips</a>, <a href="/mahjong/">mahjong tiles</a>.';
+    document.getElementById('other-works').innerHTML='Also by the author: <a href="https://data.pokefuta.com/?utm_source=takodori&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">Poké Lids database</a> and <a href="https://pokefuta.com/?utm_source=takodori&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">Poké Lids photo gallery</a> (every Poké Lid in Japan, in Japanese), and the dev blog on <a href="https://dev.to/nishiokya" target="_blank" rel="noopener">DEV Community</a>.';
     article.querySelector(':scope > p:last-child').innerHTML='See the <a href="https://github.com/nishiokya/takodori/blob/main/README.md" target="_blank" rel="noopener">README</a> for more about features and board codes.';
   }
   applyLanguage();
@@ -2172,13 +2185,17 @@
 
   // ---- boot ----
   // 優先順位: URL の盤面(?b=) > 遊びかけの保存 > 新規（URLの?theme= か前回テーマ）。
+  // ただし ?theme= が保存と違うテーマを指すとき（読み物ページの「麻雀牌で遊ぶ」など）は、
+  // テーマ切り替えボタンと同じく保存を使わずそのテーマで新しく始める。
   var urlBoard=readUrlBoard(), save=loadSave();
   if(urlBoard){
     var sameAsSave = save && save.seed===urlBoard.seed && save.tileSet===urlBoard.theme && save.C===urlBoard.C && save.R===urlBoard.R;
     st = (sameAsSave && restoreState(save)) || freshState(urlBoard.difficulty, urlBoard.theme, urlBoard.seed, {C:urlBoard.C, R:urlBoard.R});
   } else {
-    var bootTheme=readUrlTheme()||loadTheme();
-    st = restoreState(save) || freshState(loadSize(bootTheme), bootTheme);
+    var urlTheme=readUrlTheme(), bootTheme=urlTheme||loadTheme();
+    var useSave = save && (!urlTheme || save.tileSet===urlTheme);
+    if(urlTheme) saveTheme(urlTheme);
+    st = (useSave && restoreState(save)) || freshState(loadSize(bootTheme), bootTheme);
   }
   if(st.combo){
     if(comboLeft()<=0) st.runBonus=0;

@@ -6,7 +6,8 @@ This is a dependency-free static browser game.
 
 - `index.html`: the complete application, including markup, CSS, game logic, inline SVG artwork, persistence, and sharing behavior.
 - `README.md`: gameplay rules, feature documentation, and technical overview.
-- `sitemap.xml`: the single canonical URL `https://takodori.tanishi.de/`.
+- `sitemap.xml`: the canonical top page plus the guide pages `/rules/`, `/tips/`, `/mahjong/`.
+- `rules/` `tips/` `mahjong/` (`index.html` each) + `guide.css`: static Japanese guide pages for search (rules with SVG diagrams, strategy, mahjong tiles). Each has its own canonical and links back to the game. Keep their facts (tile counts, hint penalty, combo rules) in sync with `index.html`.
 - `og.svg` / `og.png`: Open Graph image source and render. Regenerate with `rsvg-convert -w 1200 -h 630 og.svg -o og.png`.
 - `favicon.svg` / `favicon-32.png` / `apple-touch-icon.png`: site icons. The PNGs are rendered from `favicon.svg` with `rsvg-convert -w <size> -h <size> favicon.svg -o <file>`.
 
@@ -48,7 +49,7 @@ Maintain compatibility between the `tako` and `mahjong` themes; theme-specific s
 Do **not** list `?lang=` / `?theme=` / `?b=` URLs in `sitemap.xml`. `index.html` is a single file whose
 `<link rel="canonical">` is hard-coded to `https://takodori.tanishi.de/`, so every parameter URL is
 excluded by Google as "Alternate page with proper canonical tag" and only pollutes Search Console.
-`sitemap.xml` stays at one entry. Per-language sitemap entries and `hreflang` alternates would only
+`sitemap.xml` lists only real pages: the top page and the guide pages. Per-language sitemap entries and `hreflang` alternates would only
 become meaningful if the English version moved to its own path with its own canonical.
 
 Keep the browser at the canonical top-level URL during ordinary play. Do not automatically add a
