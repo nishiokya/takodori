@@ -2006,19 +2006,24 @@
     // 片方をタップした直後も、同じ組を示し続ける。
     if(st.guide&&st.selectedId!=null&&[st.guide.id1,st.guide.id2].includes(st.selectedId)&&!st.hintIds.length) return st.guide;
     var top=boardEl.getBoundingClientRect().top;
-    var first=null, visible=null;
+    var best=null, bestPriority=-1, bestDistance=-1;
     for(var move of availableMoves(st.grid,st.C,st.R)){
-      if(!first) first=move;
-      if(st.hintIds.includes(move.id1)||st.hintIds.includes(move.id2)) return move;
-      if(!visible&&[move.a,move.b].every(function(p){
+      var hinted=st.hintIds.includes(move.id1)||st.hintIds.includes(move.id2);
+      var visible=[move.a,move.b].every(function(p){
         var y=top+(displayRow(p.r,viewport)-.5+BORDER)*st.tileH;
         return y>=st.tileH/2&&y<=innerHeight-st.tileH/2;
-      })){
-        visible=move;
-        if(!st.hintIds.length) break;
+      });
+      var mochi=st.grid[move.a.r][move.a.c].key==='tako';
+      // 手動ヒント、画面内、もち以外の順。同条件なら牌の中心同士が一番遠い組。
+      var priority=(hinted?4:0)+(visible?2:0)+(mochi?0:1);
+      var distance=Math.hypot((move.a.c-move.b.c)*st.tileW,(move.a.r-move.b.r)*st.tileH);
+      if(priority>bestPriority||(priority===bestPriority&&distance>bestDistance)){
+        best=move;
+        bestPriority=priority;
+        bestDistance=distance;
       }
     }
-    return visible||first;
+    return best;
   }
 
   function renderBoard(){
