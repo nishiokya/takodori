@@ -617,6 +617,13 @@
         </details>
       </section>
 
+      <p id="other-works">
+        作った人の別サイト：全国のポケふた（ポケモンマンホール）を調べる
+        <a href="https://data.pokefuta.com/?utm_source=takodori&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">ポケふた図鑑</a>・写真と訪問記録を残す
+        <a href="https://pokefuta.com/?utm_source=takodori&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">ポケふた写真館</a>、開発ブログは
+        <a href="https://mookie.hatenablog.com/" target="_blank" rel="noopener">はてなブログ</a>。
+      </p>
+
       <p>
         詳しい機能や盤面コードについては
         <a href="https://github.com/nishiokya/takodori/blob/main/README.md" target="_blank" rel="noopener">README</a>
@@ -707,6 +714,7 @@
       ['Can I save a game in progress?','Yes. Your board, score, and elapsed time are saved automatically in this browser so you can continue later.']
     ];
     details.forEach(function(d,i){ d.querySelector('summary').textContent=faq[i][0]; d.querySelector('p').textContent=faq[i][1]; });
+    document.getElementById('other-works').innerHTML='Also by the author: <a href="https://data.pokefuta.com/?utm_source=takodori&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">Poké Lids database</a> and <a href="https://pokefuta.com/?utm_source=takodori&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">Poké Lids photo gallery</a> (every Poké Lid in Japan, in Japanese), and the dev blog on <a href="https://dev.to/nishiokya" target="_blank" rel="noopener">DEV Community</a>.';
     article.querySelector(':scope > p:last-child').innerHTML='See the <a href="https://github.com/nishiokya/takodori/blob/main/README.md" target="_blank" rel="noopener">README</a> for more about features and board codes.';
   }
   applyLanguage();
