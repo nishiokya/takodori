@@ -676,7 +676,7 @@
           <li>線は空きマスと盤面の外側だけを通り、ほかの牌をまたぐことはできません。</li>
           <li>盤面の牌をすべて消すとクリアです。消せるペアがなくなっても、並べ替えて続けられます。</li>
         </ol>
-        <p id="fever-guide">10秒以内に次のペアを消すとコンボが続きます。10コンボ目からは「TAKO FEVER」で得点が3倍に。もちが紫の線で消せるペアを1組ずつ案内します。20・30コンボで音と光が変わります。上部のスピーカーでBGMと効果音をまとめて消音できます。</p>
+        <p id="fever-guide">10秒以内に次のペアを消すとコンボが続きます。10組で「TAKO FEVER」に入り、得点が3倍に。もちが紫の線で消せるペアを1組ずつ案内します。突入後は10組ごとに50%で通常に戻ります。コンボは続き、さらに10組で再突入できます。上部のスピーカーでBGMと効果音をまとめて消音できます。</p>
       </section>
 
       <section aria-labelledby="tips-title">
@@ -787,7 +787,7 @@
     ['meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(s){ var e=document.querySelector(s); if(e) e.content=EN.description; });
     var locale=document.querySelector('meta[property="og:locale"]'); if(locale) locale.content='en_US';
     document.getElementById('brand-title').innerHTML=EN.brand;
-    setText('fever-guide','Match another pair within 10 seconds to keep your combo going. TAKO FEVER triples points from the 10th match onward. Mochi connects one playable pair with a purple line. The music and lights change at 20 and 30. Tap the speaker to mute music and effects.');
+    setText('fever-guide','Match another pair within 10 seconds to keep your combo going. Match 10 pairs to enter TAKO FEVER for triple points and a purple line linking one playable pair. Every 10 more pairs, Fever has a 50% chance of ending. Your combo continues, and 10 more pairs restart Fever. Tap the speaker to mute music and effects.');
     setText('easy-label','Auto-hint one tile per pair');
     setText('tagline',EN.tagline); setText('remaining-label',EN.remaining); setText('btn-new',EN.newGame); setText('btn-hint',EN.hint);
     setText('fs-left-label',EN.remaining);
@@ -973,7 +973,7 @@
     var set=SETS[theme];
     _rng=makeRng(seed);
     var grid=generateSolvable(C,R,flowers,set);
-    return { difficulty:diff,tileSet:theme,seed:seed,C:C,R:R,grid:grid,selectedId:null,hintIds:[],removingIds:[],pathCells:[],score:0,combo:0,peak:0,bonus:0,runBonus:0,lastMatch:0,timeSec:0,moves:0,hints:0,undos:0,shuffles:0,shuffled:false,status:'playing',deadlock:false,fit:true,tileSize:44,tileW:44,tileH:44,best:getBest(diff,theme),animating:false };
+    return { difficulty:diff,tileSet:theme,seed:seed,C:C,R:R,grid:grid,selectedId:null,hintIds:[],removingIds:[],pathCells:[],score:0,combo:0,feverCount:0,peak:0,bonus:0,runBonus:0,lastMatch:0,timeSec:0,moves:0,hints:0,undos:0,shuffles:0,shuffled:false,status:'playing',deadlock:false,fit:true,tileSize:44,tileW:44,tileH:44,best:getBest(diff,theme),animating:false };
   }
 
   function loadTheme(){ try{ return localStorage.getItem('nitako_theme')||'tako'; }catch(e){ return 'tako'; } }
@@ -1034,7 +1034,8 @@
     try{
       // 手づまりの盤面も保存する。並べ替えて続けられる＝まだ遊びかけなので、
       // ここで保存を止めると、閉じて開き直したときに最後の一手が巻き戻ってしまう。
-      if(!st || st.status!=='playing' || st.recorded) return;
+      // 消去中はまだグリッドが古いので、抽選結果と盤面を消去完了時にまとめて保存する。
+      if(!st || st.status!=='playing' || st.recorded || st.animating) return;
       var removed=[], layout=st.shuffled?[]:null;
       for(var r=1;r<=st.R;r++) for(var c=1;c<=st.C;c++){
         if(!st.grid[r][c]) removed.push([r,c]);
@@ -1042,7 +1043,7 @@
       }
       localStorage.setItem('nitako_save', JSON.stringify({
         v:CODE_V, seed:st.seed, difficulty:st.difficulty, tileSet:st.tileSet,
-        C:st.C, R:st.R, removed:removed, layout:layout, score:st.score, combo:st.combo,
+        C:st.C, R:st.R, removed:removed, layout:layout, score:st.score, combo:st.combo, feverCount:st.feverCount,
         previousRecord:st.previousRecord, peak:st.peak, bonus:st.bonus, runBonus:st.runBonus,
         lastMatch:st.lastMatch, timeSec:st.timeSec, moves:st.moves, hints:st.hints, undos:st.undos,
         shuffles:st.shuffles, easyUsed:!!st.easyUsed
@@ -1089,6 +1090,7 @@
       sv.removed.forEach(function(p){ if(s.grid[p[0]]&&s.grid[p[0]][p[1]]) s.grid[p[0]][p[1]]=null; });
     }
     s.score=sv.score||0; s.combo=sv.combo||0; s.lastMatch=sv.lastMatch||0; s.timeSec=sv.timeSec||0;
+    s.feverCount=sv.feverCount==null?s.combo:sv.feverCount;
     s.previousRecord=sv.previousRecord;
     s.peak=sv.peak||s.combo;
     s.bonus=sv.bonus||0;
@@ -1386,7 +1388,7 @@
   }
   function syncMusic(ctx){
     if(!ctx||ctx!==audioCtx||ctx.state!=='running'||!soundOn||document.hidden||
-       st.combo<10||comboLeft()<=0||st.status!=='playing'||st.deadlock||lastPair) return;
+       st.feverCount<10||comboLeft()<=0||st.status!=='playing'||st.deadlock||lastPair) return;
     if(!musicBuffer){
       if(musicLoading) return;
       musicLoading=true;
@@ -1396,7 +1398,7 @@
       },function(){ musicLoading=false; });
       return;
     }
-    var speed=st.combo>=30?1.125:st.combo>=20?1.06:1;
+    var speed=st.feverCount>=30?1.125:st.feverCount>=20?1.06:1;
     if(musicSource){ musicSource.playbackRate.value=speed; return; }
     var src=ctx.createBufferSource(), gain=ctx.createGain();
     src.buffer=musicBuffer;
@@ -1440,11 +1442,11 @@
   }
   function updateStreak(){
     clearTimeout(streakTimer);
-    var left=comboLeft(), combo=st.combo;
+    var left=comboLeft(), combo=st.feverCount;
     if(left<=0){
       var bonus=st.runBonus;
       resetStreak();
-      st.combo=0; st.runBonus=0;
+      st.combo=0; st.feverCount=0; st.runBonus=0;
       if(bonus) toast('FEVER BONUS +'+bonus.toLocaleString());
       return;
     }
@@ -1463,7 +1465,8 @@
     var newRecord=st.previousRecord>0&&combo>record&&st.peak<=st.previousRecord;
     st.peak=Math.max(st.peak,combo);
     if(combo>record) writeJson(key,combo);
-    if(combo===10) musicAfter=Date.now()+620;
+    var count=st.feverCount;
+    if(count===10) musicAfter=Date.now()+620;
     var brand=document.getElementById('brand-emoji');
     if(combo>1){
       brand.classList.add('jumping');
@@ -1471,14 +1474,14 @@
     }
     updateStreak();
     if(newRecord){
-      if(!finalPair&&(combo<8||combo>10)) playEffect('record');
+      if(!finalPair&&(count<8||count>10)) playEffect('record');
       toast((lang==='en'?'New combo record! ':'最高コンボ更新！ ')+combo);
     }
     if(finalPair){ stopMusic(); return; }
-    if(combo===9) callout(lang==='en'?'REACH!':'確変リーチ！',lang==='en'?'ONE MORE PAIR':'あと1組！');
-    if(combo===10) callout('TAKO FEVER!','SCORE ×3');
-    if(combo===20) callout('SUPER FEVER!','20 COMBO · ×3');
-    if(combo===30) callout('GOD MODE!',lang==='en'?'30 COMBO · ×3':'神モード · ×3');
+    if(count===9) callout(lang==='en'?'REACH!':'確変リーチ！',lang==='en'?'ONE MORE PAIR':'あと1組！');
+    if(count===10) callout('TAKO FEVER!','SCORE ×3');
+    if(count===20) callout('SUPER FEVER!',combo+' COMBO · ×3');
+    if(count===30) callout('GOD MODE!',lang==='en'?combo+' COMBO · ×3':'神モード · ×3');
   }
 
   // ---- interaction ----
@@ -1517,7 +1520,7 @@
       matchFx.replaceChildren();
       return;
     }
-    var tier=st.combo>=10?3:st.combo>=5?2:st.combo>=3?1:0;
+    var tier=st.feverCount>=10?3:st.combo>=5?2:st.combo>=3?1:0;
     var critical=st.combo>1&&st.combo%5!==0&&Math.random()<.09;
     var milestone=st.combo%5===0||critical||lastPair;
     var size=Math.min(60,st.tileSize), count=8+tier*4+(lastPair?12:0);
@@ -1549,8 +1552,8 @@
         var angle=2*Math.PI*i/count+0.2;
         var radius=((i%2?0.7:1.05)+tier*0.15)*(lastPair?2:critical?1.45:1);
         var spark=document.createElement('i');
-        spark.className=st.combo>=10&&i%4===0?'spark coin':'spark';
-        if(st.combo>=10&&i%2) spark.style.color='hsl('+((i*47+st.combo*20)%360)+',95%,55%)';
+        spark.className=st.feverCount>=10&&i%4===0?'spark coin':'spark';
+        if(st.feverCount>=10&&i%2) spark.style.color='hsl('+((i*47+st.combo*20)%360)+',95%,55%)';
         spark.style.setProperty('--dx',Math.cos(angle)*radius+'em');
         spark.style.setProperty('--dy',Math.sin(angle)*radius+'em');
         burst.appendChild(spark);
@@ -1577,19 +1580,34 @@
     setTimeout(function(){ group.remove(); },820);
   }
 
+  // 継続抽選は突入後10組ごと。終了しても通算コンボと今回の3倍得点は残す。
+  function drawFever(){
+    if(Math.random()<.5){
+      var bonus=st.runBonus;
+      st.feverCount=0;
+      st.runBonus=0;
+      resetStreak();
+      toast((lang==='en'?'FEVER END':'確変終了')+' · +'+bonus.toLocaleString());
+    } else if(st.feverCount!==20&&st.feverCount!==30){
+      toast(lang==='en'?'FEVER CONTINUES!':'確変継続！');
+    }
+  }
+
   function doMatch(a,b,path,idB,idA){
     if(st.combo&&comboLeft()<=0) updateStreak();
     var combo=st.combo+1;
     var now=Date.now();
     lastPair=isLastPair();
     st.pathCells=path; st.removingIds=[idA,idB]; st.selectedId=null; st.animating=true;
-    var extra=combo>=10?200*combo:0;
+    st.feverCount++;
+    var extra=st.feverCount>=10?200*combo:0;
     var points=100*combo+extra;
     st.bonus+=extra; st.runBonus+=extra;
     st.combo=combo; st.lastMatch=now; st.score+=points; st.moves++; st.hintIds=[];
+    if(!lastPair&&st.feverCount>10&&st.feverCount%10===0) drawFever();
     renderBoard(); renderStats();
     matchRewards(combo,lastPair);
-    if(!lastPair) playEffect('match',combo);
+    if(!lastPair) playEffect('match',Math.max(1,st.feverCount));
     showMatchEffect(a,b,points);
     _matchTimer=setTimeout(function(){
       var grid=st.grid.map(function(row){ return row.slice(); });
@@ -1984,7 +2002,7 @@
 
   // 画面内のペアを優先し、消去時と同じ経路を1本だけ案内する。
   function feverMove(viewport){
-    if(st.combo<10||st.animating||st.deadlock||st.status!=='playing'||comboLeft()<=0) return null;
+    if(st.feverCount<10||st.animating||st.deadlock||st.status!=='playing'||comboLeft()<=0) return null;
     // 片方をタップした直後も、同じ組を示し続ける。
     if(st.guide&&st.selectedId!=null&&[st.guide.id1,st.guide.id2].includes(st.selectedId)&&!st.hintIds.length) return st.guide;
     var top=boardEl.getBoundingClientRect().top;
@@ -2347,7 +2365,7 @@
     updateStreak();
     if(st.combo&&comboLeft()>0){
       lastPair=isLastPair();
-      matchFx.style.setProperty('--burst-color',st.combo>=10?'#a855f7':'#00bdd4');
+      matchFx.style.setProperty('--burst-color',st.feverCount>=10?'#a855f7':'#00bdd4');
       matchFx.appendChild(comboMeter(comboLeft()));
     }
   }
