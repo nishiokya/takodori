@@ -226,6 +226,48 @@
     100%{transform:scale(.08) rotate(22deg);opacity:0}
   }
   /* フィーバーは牌の背面と画面の縁に限定する。 */
+  .mochi{display:block;width:100%;height:100%;fill:url(#mochi-coral);stroke:#b93e40;pointer-events:none}
+  #brand-emoji{width:1.55em;height:1.55em;flex:none}
+  #brand-emoji .mochi{transform:scale(1.08)}
+  .result-mochi{width:76px;height:74px;margin:0 auto}
+  #over-overlay .mochi{--sad:1;--smile:0}
+  #win-overlay .mochi,body[data-streak] .mascot{--twinkle:1}
+  body[data-streak="fever1"] .mascot{fill:url(#mochi-gold);stroke:#be6716}
+  body[data-streak="fever2"] .mascot,body[data-streak="fever3"] .mascot{fill:url(#mochi-rainbow);stroke:#7d358b}
+  body[data-streak^="fever"] #brand-emoji{animation:none !important}
+  body[data-streak^="fever"] #brand-emoji .mochi{transform:scale(1.34)}
+  body[data-streak="fever1"]{--dance-beat:1s}
+  body[data-streak="fever2"]{--dance-beat:.943s}
+  body[data-streak="fever3"]{--dance-beat:.889s}
+  #mochi-reels{
+    position:absolute;bottom:96%;left:50%;transform:translateX(-50%);display:flex;gap:4px;
+    filter:drop-shadow(0 2px 2px #43207855);
+  }
+  #mochi-reels .mochi{width:clamp(45px,13vw,76px);height:clamp(45px,13vw,76px);filter:drop-shadow(0 0 2px white)}
+  @media(prefers-reduced-motion:no-preference){
+    [data-streak="reach"] #mochi-reels .mochi:nth-child(2){animation:reel .28s linear infinite}
+    #brand-emoji.jumping .mochi{animation:mochiJump .45s ease-out}
+    /* 2拍で左右にステップ。牌は当たり判定を動かさず絵柄だけ踊る。 */
+    body[data-streak^="fever"] :is(#brand-emoji,#board,#mochi-reels) .mochi{
+      animation:mochiDance var(--dance-beat) ease-in-out infinite;
+      transform-origin:50% 58%;
+    }
+    body[data-streak^="fever"] #brand-emoji .mochi{
+      --dance-scale:1.32;
+      transform-origin:50% 46%;
+    }
+    @keyframes mochiDance{
+      0%,50%,100%{transform:scale(var(--dance-scale,.94)) scale(1.04,.91) translateY(4%)}
+      23%{transform:scale(var(--dance-scale,.94)) translate(-3%,-5%) rotate(-13deg)}
+      73%{transform:scale(var(--dance-scale,.94)) translate(3%,-5%) rotate(13deg)}
+    }
+    @keyframes reel{0%{transform:translateY(-40%) scaleY(.3);opacity:0}50%{transform:none;opacity:1}100%{transform:translateY(40%) scaleY(.3);opacity:0}}
+    @keyframes mochiJump{35%{transform:translateY(-18%) scale(1.15,1.3) rotate(-9deg)}75%{transform:scale(1.3,1)}}
+  }
+  @media(max-width:600px){
+    body[data-streak^="fever"] #brand-emoji .mochi{--dance-scale:1.23;transform:scale(1.23)}
+  }
+  @media(max-height:570px){.result-mochi{height:44px}#mochi-reels .mochi{width:36px;height:36px}}
   #fever-badge,#fs-fever{display:none}
   body[data-streak] #tagline,body[data-streak] #easy-label{display:none}
   body[data-streak] #fever-badge{
@@ -273,7 +315,7 @@
   }
   #fever-call{max-width:94vw}
   #final-combo{font-size:13px;font-weight:900;color:#7627bc;margin:5px 0}
-  #win-overlay>div:last-child{max-height:100%;overflow:auto}
+  #win-overlay>div:last-child,#over-overlay>div:last-child{max-height:100%;overflow:auto}
   @media(prefers-reduced-motion:reduce){
     body[data-streak] .app-root,body[data-streak] .app-root::before,#fever-call{animation:none !important}
   }
@@ -289,6 +331,13 @@
     box-shadow:inset 0 0 38px 4px var(--burst-color);animation:flare .56s ease-out both;
   }
   @keyframes flare{0%{opacity:0}25%{opacity:.7}100%{opacity:0}}
+  #board [data-linked]{
+    outline:3px solid #7c25d3;outline-offset:-2px;
+    box-shadow:0 0 0 2px #fff,0 0 12px #b75cff !important;
+    border-radius:22% !important;z-index:5 !important;
+  }
+  #board [data-linked]::after{display:none}
+  #board [data-linked][aria-pressed="true"]{outline-color:#ef6507;z-index:7 !important}
   .path-pulse{stroke-dasharray:.18 1;animation:pathPulse .29s ease-out both}
   @keyframes pathPulse{from{stroke-dashoffset:.18}to{stroke-dashoffset:-1}}
   .burst{position:absolute;color:var(--burst-color)}
@@ -433,11 +482,61 @@
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="mochi-coral" cx=".38" cy=".2" r=".82">
+      <stop stop-color="#ffc1a2"/><stop offset=".6" stop-color="#ff876e"/><stop offset="1" stop-color="#d94649"/>
+    </radialGradient>
+    <radialGradient id="mochi-gold" cx=".36" cy=".22" r=".8">
+      <stop stop-color="#fffed0"/><stop offset=".54" stop-color="#ffdb36"/><stop offset="1" stop-color="#f48512"/>
+    </radialGradient>
+    <linearGradient id="mochi-rainbow" x2=".9" y2=".6">
+      <stop stop-color="#ff5e91"/><stop offset=".25" stop-color="#ffaf40"/><stop offset=".42" stop-color="#fff06f"/>
+      <stop offset=".62" stop-color="#55e4c1"/><stop offset=".8" stop-color="#6aaeff"/><stop offset="1" stop-color="#db76ff"/>
+    </linearGradient>
+    <radialGradient id="mochi-cream" cx=".5" cy=".38" r=".66">
+      <stop stop-color="#fffbee"/><stop offset=".72" stop-color="#ffeac8"/><stop offset="1" stop-color="#ffc39a"/>
+    </radialGradient>
+    <path id="mochi-star" d="M0 -9 2.7 -3 9 -2 4 2.4 5.5 9 0 5.5 -5.5 9 -4 2.4 -9 -2 -2.7 -3Z"/>
+    <g id="mochi-side" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M41 21Q29 4 19 5Q13 6 17 32Z"/>
+      <path d="M31 21 20 11 21 26Z" fill="#ffddd1" stroke="none"/>
+      <path d="M35 61Q17 80 11 68Q9 63 14 64C19 66 20 53 10 54C-6 56 2 92 35 82Z"/>
+      <path d="M37 72C30 95 8 78 9 92C10 103 37 103 48 84Z"/>
+      <path d="M5 62Q6 59 9 59M14 91Q17 92 21 91" fill="none" stroke="#fff3dc" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <g id="mochi-eye" stroke="none">
+      <ellipse cx="42" cy="46" rx="5.3" ry="6.7" fill="#40202b"/>
+      <circle cx="40.4" cy="43.6" r="2" fill="white"/>
+      <ellipse cx="34" cy="55" rx="6" ry="3.6" fill="#ff9284" opacity=".76"/>
+      <use href="#mochi-star" transform="translate(42 46) scale(.59)" fill="#fff577" style="opacity:var(--twinkle,0)"/>
+    </g>
+    <symbol id="mochi" viewBox="0 0 112 110">
+      <g stroke-width="1.7" stroke-linecap="round">
+        <use href="#mochi-side"/><use href="#mochi-side" transform="translate(112) scale(-1 1)"/>
+        <path d="M17 43C17 -5 95 -5 95 43Q95 61 84 68C98 104 14 104 28 68Q17 61 17 43Z"/>
+        <ellipse cx="56" cy="78" rx="20" ry="17" fill="url(#mochi-cream)" stroke="none"/>
+        <path d="M56 84C42 76 52 71 56 76C60 71 70 76 56 84" fill="#fb8273" stroke="none"/>
+        <ellipse cx="56" cy="46" rx="31" ry="24.5" fill="url(#mochi-cream)" stroke="#cb5b48" stroke-opacity=".44"/>
+        <use href="#mochi-eye"/><use href="#mochi-eye" transform="translate(112) scale(-1 1)"/>
+        <g fill="none" stroke="#763034" stroke-width="2.5">
+          <path d="M51 54Q56 60 61 54" style="opacity:var(--smile,1)"/>
+          <path d="M51 57Q56 51 61 57M36 38l7 -4M76 38l-7 -4" style="opacity:var(--sad,0)"/>
+        </g>
+        <use href="#mochi-star" transform="translate(82 21) rotate(14)" fill="#ffe553" stroke="#ce743b"/>
+        <path d="M35 20Q40 15 48 14" fill="none" stroke="#fff5e1" stroke-width="4" opacity=".7"/>
+        <g transform="rotate(15 36 91)"><ellipse cx="36" cy="91" rx="10" ry="13"/></g>
+        <g transform="rotate(-15 76 91)"><ellipse cx="76" cy="91" rx="10" ry="13"/></g>
+        <ellipse cx="49" cy="96" rx="8" ry="11"/><ellipse cx="63" cy="96" rx="8" ry="11"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 <div class="app-root" style="position:relative;width:100%;display:flex;flex-direction:column;font-family:'Zen Maru Gothic',system-ui,sans-serif;background:radial-gradient(120% 90% at 50% -10%,#f6fdfe 0%,#e3f3f5 55%,#d2eaec 100%);color:#1f2937;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);">
 
   <div class="hdr" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 20px 8px;">
-    <div style="display:flex;align-items:baseline;gap:9px;">
-      <span id="brand-emoji" class="brand-emoji" style="font-size:24px;line-height:1;animation:bob 2.6s ease-in-out infinite;">🐙</span>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span id="brand-emoji" class="brand-emoji" style="font-size:24px;line-height:1;animation:bob 2.6s ease-in-out infinite;"><svg class="mochi mascot" role="img" aria-label="もち"><use href="#mochi"/></svg></span>
       <h1 id="brand-title" class="brand-title" style="font-size:26px;font-weight:900;letter-spacing:.04em;color:#1f2937;margin:0;">
         二タコ採り <span class="brand-keywords">— 二角どり・タコどりの四川省風パズル</span>
       </h1>
@@ -508,7 +607,8 @@
     <div id="confetti" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;"></div>
     <div style="position:relative;background:#fff;border-radius:24px;padding:32px 34px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:overlayPop .35s cubic-bezier(.2,1.1,.3,1);max-width:340px;width:100%;">
       <div style="font-size:13px;font-weight:700;letter-spacing:.3em;color:#e0644d;">CLEAR</div>
-      <div id="win-title" style="font-size:30px;font-weight:900;margin:6px 0 4px;color:#1f2937;">ぜんぶ採った！🐙</div>
+      <div class="result-mochi"><svg class="mochi" role="img" aria-label="もち"><use href="#mochi"/></svg></div>
+      <div id="win-title" style="font-size:30px;font-weight:900;margin:6px 0 4px;color:#1f2937;">ぜんぶ採った！</div>
       <div id="win-praise" style="font-size:14px;font-weight:800;color:#0e7490;margin-bottom:16px;min-height:1.2em;"></div>
       <div style="display:flex;justify-content:center;gap:28px;margin-bottom:8px;">
         <div><div style="font-size:11px;color:#9aa6b6;font-weight:700;letter-spacing:.1em;">TIME</div><div id="final-time" style="font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;">00:00</div></div>
@@ -527,7 +627,8 @@
   <div id="over-overlay" style="display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);padding:20px;">
     <div style="background:#fff;border-radius:24px;padding:36px 40px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:overlayPop .35s cubic-bezier(.2,1.1,.3,1);max-width:340px;width:100%;">
       <div style="font-size:13px;font-weight:700;letter-spacing:.3em;color:#ea580c;">NO MOVES</div>
-      <div id="over-title" style="font-size:30px;font-weight:900;margin:6px 0 10px;color:#1f2937;">手づまり！🐙</div>
+      <div class="result-mochi"><svg class="mochi" role="img" aria-label="もち"><use href="#mochi"/></svg></div>
+      <div id="over-title" style="font-size:30px;font-weight:900;margin:6px 0 10px;color:#1f2937;">手づまり！</div>
       <div id="over-message" style="font-size:14px;color:#6b7280;margin-bottom:22px;font-weight:500;">つなげる組み合わせが無くなりました。並べ替えれば、この盤面のまま続けられます。</div>
       <button id="btn-shuffle" class="ctl-sub ctl-shuffle" type="button" style="margin-top:0;font-size:16px;padding:13px 0;">🔀 並べ替えて続ける</button>
       <button id="btn-over-new" class="ctl-sub" type="button">新しいゲーム</button>
@@ -575,7 +676,7 @@
           <li>線は空きマスと盤面の外側だけを通り、ほかの牌をまたぐことはできません。</li>
           <li>盤面の牌をすべて消すとクリアです。消せるペアがなくなっても、並べ替えて続けられます。</li>
         </ol>
-        <p id="fever-guide">10秒以内に次のペアを消すとコンボが続きます。10コンボ目からは「TAKO FEVER」で得点が3倍に。20・30コンボで音と光が変わります。上部のスピーカーでBGMと効果音をまとめて消音できます。</p>
+        <p id="fever-guide">10秒以内に次のペアを消すとコンボが続きます。10組で「TAKO FEVER」に入り、得点が3倍に。もちが紫の線で消せるペアを1組ずつ案内します。突入後は10組ごとに50%で通常に戻ります。コンボは続き、さらに10組で再突入できます。上部のスピーカーでBGMと効果音をまとめて消音できます。</p>
       </section>
 
       <section aria-labelledby="tips-title">
@@ -655,8 +756,8 @@
     fullscreen:'⛶ Full screen', fullscreenAria:'Play full screen', fsExit:'Exit full screen', fsHint:'Hint',
     fsToast:'Tap ✕ to go back', guide:'How to play', history:'History', share:'Share',
     remaining:'LEFT', newGame:'🔄 New game', hint:'💡 Hint',
-    winTitle:'All collected! 🐙', best:'Personal best ', winShare:'Post on 𝕏', again:'Play again',
-    overTitle:'No more moves! 🐙', overMessage:'No matching tiles can be reached.', overNew:'New game',
+    winTitle:'All collected!', best:'Personal best ', winShare:'Post on 𝕏', again:'Play again',
+    overTitle:'No more moves!', overMessage:'No matching tiles can be reached.', overNew:'New game',
     historyTitle:'🕓 History & board code', currentCode:'CURRENT BOARD CODE (COPY A SHAREABLE URL)', copyUrl:'Copy URL',
     inputPlaceholder:'Paste a code or URL…', playCode:'Play this board', invalidCode:'That code is not valid', pastBoards:'PAST BOARDS',
     emptyHistory:'No games recorded yet', cleared:'Cleared', stuck:'No moves', retry:'Retry', copied:'Copied',
@@ -686,7 +787,7 @@
     ['meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(s){ var e=document.querySelector(s); if(e) e.content=EN.description; });
     var locale=document.querySelector('meta[property="og:locale"]'); if(locale) locale.content='en_US';
     document.getElementById('brand-title').innerHTML=EN.brand;
-    setText('fever-guide','Match another pair within 10 seconds to keep your combo going. TAKO FEVER triples points from the 10th match onward. The music and lights change at 20 and 30. Tap the speaker to mute music and effects.');
+    setText('fever-guide','Match another pair within 10 seconds to keep your combo going. Match 10 pairs to enter TAKO FEVER for triple points and a purple line linking one playable pair. Every 10 more pairs, Fever has a 50% chance of ending. Your combo continues, and 10 more pairs restart Fever. Tap the speaker to mute music and effects.');
     setText('easy-label','Auto-hint one tile per pair');
     setText('tagline',EN.tagline); setText('remaining-label',EN.remaining); setText('btn-new',EN.newGame); setText('btn-hint',EN.hint);
     setText('fs-left-label',EN.remaining);
@@ -872,7 +973,7 @@
     var set=SETS[theme];
     _rng=makeRng(seed);
     var grid=generateSolvable(C,R,flowers,set);
-    return { difficulty:diff,tileSet:theme,seed:seed,C:C,R:R,grid:grid,selectedId:null,hintIds:[],removingIds:[],pathCells:[],score:0,combo:0,peak:0,bonus:0,runBonus:0,lastMatch:0,timeSec:0,moves:0,hints:0,undos:0,shuffles:0,shuffled:false,status:'playing',deadlock:false,fit:true,tileSize:44,tileW:44,tileH:44,best:getBest(diff,theme),animating:false };
+    return { difficulty:diff,tileSet:theme,seed:seed,C:C,R:R,grid:grid,selectedId:null,hintIds:[],removingIds:[],pathCells:[],score:0,combo:0,feverCount:0,peak:0,bonus:0,runBonus:0,lastMatch:0,timeSec:0,moves:0,hints:0,undos:0,shuffles:0,shuffled:false,status:'playing',deadlock:false,fit:true,tileSize:44,tileW:44,tileH:44,best:getBest(diff,theme),animating:false };
   }
 
   function loadTheme(){ try{ return localStorage.getItem('nitako_theme')||'tako'; }catch(e){ return 'tako'; } }
@@ -933,7 +1034,8 @@
     try{
       // 手づまりの盤面も保存する。並べ替えて続けられる＝まだ遊びかけなので、
       // ここで保存を止めると、閉じて開き直したときに最後の一手が巻き戻ってしまう。
-      if(!st || st.status!=='playing' || st.recorded) return;
+      // 消去中はまだグリッドが古いので、抽選結果と盤面を消去完了時にまとめて保存する。
+      if(!st || st.status!=='playing' || st.recorded || st.animating) return;
       var removed=[], layout=st.shuffled?[]:null;
       for(var r=1;r<=st.R;r++) for(var c=1;c<=st.C;c++){
         if(!st.grid[r][c]) removed.push([r,c]);
@@ -941,7 +1043,7 @@
       }
       localStorage.setItem('nitako_save', JSON.stringify({
         v:CODE_V, seed:st.seed, difficulty:st.difficulty, tileSet:st.tileSet,
-        C:st.C, R:st.R, removed:removed, layout:layout, score:st.score, combo:st.combo,
+        C:st.C, R:st.R, removed:removed, layout:layout, score:st.score, combo:st.combo, feverCount:st.feverCount,
         previousRecord:st.previousRecord, peak:st.peak, bonus:st.bonus, runBonus:st.runBonus,
         lastMatch:st.lastMatch, timeSec:st.timeSec, moves:st.moves, hints:st.hints, undos:st.undos,
         shuffles:st.shuffles, easyUsed:!!st.easyUsed
@@ -988,6 +1090,7 @@
       sv.removed.forEach(function(p){ if(s.grid[p[0]]&&s.grid[p[0]][p[1]]) s.grid[p[0]][p[1]]=null; });
     }
     s.score=sv.score||0; s.combo=sv.combo||0; s.lastMatch=sv.lastMatch||0; s.timeSec=sv.timeSec||0;
+    s.feverCount=sv.feverCount==null?s.combo:sv.feverCount;
     s.previousRecord=sv.previousRecord;
     s.peak=sv.peak||s.combo;
     s.bonus=sv.bonus||0;
@@ -1242,7 +1345,8 @@
       if(kind==='test'||kind==='pick'||kind==='match') syncMusic(ctx);
       if(kind==='record') pop(900,1900,0,.36,.06);
       if(kind==='match'&&[10,20,30].includes(combo)){
-        var base=combo===30?660:combo===20?523:440;
+        // 突入ジングルだけ全音上げる。低音とBGMの音量はそのまま。
+        var base=(combo===30?660:combo===20?523:440)*Math.pow(2,2/12);
         pop(180,55,.12,.46,.22);
         [1,1.25,1.5,2].forEach(function(r,i){
           pop(base*r*.95,base*r,.13+i*.082,.5,.11);
@@ -1284,7 +1388,7 @@
   }
   function syncMusic(ctx){
     if(!ctx||ctx!==audioCtx||ctx.state!=='running'||!soundOn||document.hidden||
-       st.combo<10||comboLeft()<=0||st.status!=='playing'||st.deadlock||lastPair) return;
+       st.feverCount<10||comboLeft()<=0||st.status!=='playing'||st.deadlock||lastPair) return;
     if(!musicBuffer){
       if(musicLoading) return;
       musicLoading=true;
@@ -1294,7 +1398,7 @@
       },function(){ musicLoading=false; });
       return;
     }
-    var speed=st.combo>=30?1.125:st.combo>=20?1.06:1;
+    var speed=st.feverCount>=30?1.125:st.feverCount>=20?1.06:1;
     if(musicSource){ musicSource.playbackRate.value=speed; return; }
     var src=ctx.createBufferSource(), gain=ctx.createGain();
     src.buffer=musicBuffer;
@@ -1311,6 +1415,11 @@
   function callout(title,detail){
     clearTimeout(callTimer);
     callEl.textContent=title;
+    var reels=document.createElement('span');
+    reels.id='mochi-reels';
+    reels.setAttribute('aria-hidden','true');
+    for(var i=0;i<3;i++) reels.appendChild(document.querySelector('#brand-emoji .mochi').cloneNode(true));
+    callEl.prepend(reels);
     if(detail){
       var sub=document.createElement('small');
       sub.textContent=detail;
@@ -1324,17 +1433,20 @@
     clearTimeout(callTimer);
     callEl.textContent='';
     delete document.body.dataset.streak;
+    var guide=document.getElementById('fever-guide-line');
+    if(guide) guide.remove();
+    boardEl.querySelectorAll('[data-linked]').forEach(function(tile){ tile.removeAttribute('data-linked'); });
     stopMusic();
     musicAfter=0;
     lastPair=false;
   }
   function updateStreak(){
     clearTimeout(streakTimer);
-    var left=comboLeft(), combo=st.combo;
+    var left=comboLeft(), combo=st.feverCount;
     if(left<=0){
       var bonus=st.runBonus;
       resetStreak();
-      st.combo=0; st.runBonus=0;
+      st.combo=0; st.feverCount=0; st.runBonus=0;
       if(bonus) toast('FEVER BONUS +'+bonus.toLocaleString());
       return;
     }
@@ -1353,17 +1465,23 @@
     var newRecord=st.previousRecord>0&&combo>record&&st.peak<=st.previousRecord;
     st.peak=Math.max(st.peak,combo);
     if(combo>record) writeJson(key,combo);
-    if(combo===10) musicAfter=Date.now()+620;
+    var count=st.feverCount;
+    if(count===10) musicAfter=Date.now()+620;
+    var brand=document.getElementById('brand-emoji');
+    if(combo>1){
+      brand.classList.add('jumping');
+      setTimeout(function(){ brand.classList.remove('jumping'); },410);
+    }
     updateStreak();
     if(newRecord){
-      if(!finalPair&&(combo<8||combo>10)) playEffect('record');
+      if(!finalPair&&(count<8||count>10)) playEffect('record');
       toast((lang==='en'?'New combo record! ':'最高コンボ更新！ ')+combo);
     }
     if(finalPair){ stopMusic(); return; }
-    if(combo===9) callout('REACH!',lang==='en'?'ONE MORE PAIR':'あと1組！');
-    if(combo===10) callout('TAKO FEVER!','SCORE ×3');
-    if(combo===20) callout('SUPER FEVER!','20 COMBO · ×3');
-    if(combo===30) callout('GOD MODE!',lang==='en'?'30 COMBO · ×3':'神モード · ×3');
+    if(count===9) callout(lang==='en'?'REACH!':'確変リーチ！',lang==='en'?'ONE MORE PAIR':'あと1組！');
+    if(count===10) callout('TAKO FEVER!','SCORE ×3');
+    if(count===20) callout('SUPER FEVER!',combo+' COMBO · ×3');
+    if(count===30) callout('GOD MODE!',lang==='en'?combo+' COMBO · ×3':'神モード · ×3');
   }
 
   // ---- interaction ----
@@ -1402,7 +1520,7 @@
       matchFx.replaceChildren();
       return;
     }
-    var tier=st.combo>=10?3:st.combo>=5?2:st.combo>=3?1:0;
+    var tier=st.feverCount>=10?3:st.combo>=5?2:st.combo>=3?1:0;
     var critical=st.combo>1&&st.combo%5!==0&&Math.random()<.09;
     var milestone=st.combo%5===0||critical||lastPair;
     var size=Math.min(60,st.tileSize), count=8+tier*4+(lastPair?12:0);
@@ -1434,8 +1552,8 @@
         var angle=2*Math.PI*i/count+0.2;
         var radius=((i%2?0.7:1.05)+tier*0.15)*(lastPair?2:critical?1.45:1);
         var spark=document.createElement('i');
-        spark.className=st.combo>=10&&i%4===0?'spark coin':'spark';
-        if(st.combo>=10&&i%2) spark.style.color='hsl('+((i*47+st.combo*20)%360)+',95%,55%)';
+        spark.className=st.feverCount>=10&&i%4===0?'spark coin':'spark';
+        if(st.feverCount>=10&&i%2) spark.style.color='hsl('+((i*47+st.combo*20)%360)+',95%,55%)';
         spark.style.setProperty('--dx',Math.cos(angle)*radius+'em');
         spark.style.setProperty('--dy',Math.sin(angle)*radius+'em');
         burst.appendChild(spark);
@@ -1462,19 +1580,34 @@
     setTimeout(function(){ group.remove(); },820);
   }
 
+  // 継続抽選は突入後10組ごと。終了しても通算コンボと今回の3倍得点は残す。
+  function drawFever(){
+    if(Math.random()<.5){
+      var bonus=st.runBonus;
+      st.feverCount=0;
+      st.runBonus=0;
+      resetStreak();
+      toast((lang==='en'?'FEVER END':'確変終了')+' · +'+bonus.toLocaleString());
+    } else if(st.feverCount!==20&&st.feverCount!==30){
+      toast(lang==='en'?'FEVER CONTINUES!':'確変継続！');
+    }
+  }
+
   function doMatch(a,b,path,idB,idA){
     if(st.combo&&comboLeft()<=0) updateStreak();
     var combo=st.combo+1;
     var now=Date.now();
     lastPair=isLastPair();
     st.pathCells=path; st.removingIds=[idA,idB]; st.selectedId=null; st.animating=true;
-    var extra=combo>=10?200*combo:0;
+    st.feverCount++;
+    var extra=st.feverCount>=10?200*combo:0;
     var points=100*combo+extra;
     st.bonus+=extra; st.runBonus+=extra;
     st.combo=combo; st.lastMatch=now; st.score+=points; st.moves++; st.hintIds=[];
+    if(!lastPair&&st.feverCount>10&&st.feverCount%10===0) drawFever();
     renderBoard(); renderStats();
     matchRewards(combo,lastPair);
-    if(!lastPair) playEffect('match',combo);
+    if(!lastPair) playEffect('match',Math.max(1,st.feverCount));
     showMatchEffect(a,b,points);
     _matchTimer=setTimeout(function(){
       var grid=st.grid.map(function(row){ return row.slice(); });
@@ -1762,7 +1895,6 @@
   }
 
   // 一索のタコ SVG（丸い頭のくびれと、絵文字のタコを思わせる波型の足でタコらしいシルエットに）。
-  // 麻雀テーマのヘッダーアイコンにも使い回す。
   var _takoSouUri=null;
   function takoSouUri(){
     if(_takoSouUri) return _takoSouUri;
@@ -1780,24 +1912,8 @@
     return _takoSouUri;
   }
 
-  function renderBrandEmoji(){
-    var el=document.getElementById('brand-emoji');
-    if(!el) return;
-    if(st && st.tileSet==='mahjong'){
-      el.textContent='';
-      Object.assign(el.style,{display:'inline-block',width:'1.6em',height:'1.6em',verticalAlign:'middle',backgroundImage:takoSouUri(),backgroundSize:'contain',backgroundRepeat:'no-repeat',backgroundPosition:'center'});
-    } else {
-      el.style.backgroundImage='';
-      el.style.display='';
-      el.style.width='';
-      el.style.height='';
-      el.textContent='🐙';
-    }
-  }
-
   // ---- rendering ----
   function renderModes(){
-    renderBrandEmoji();
     var tg=document.getElementById('theme-group');
     tg.innerHTML='';
     [{k:'tako',label:lang==='en'?EN.themeTako:'タコ'},{k:'mahjong',label:lang==='en'?EN.themeMahjong:'麻雀'}].forEach(function(d){
@@ -1884,6 +2000,32 @@
     }
   }
 
+  // 画面内のペアを優先し、消去時と同じ経路を1本だけ案内する。
+  function feverMove(viewport){
+    if(st.feverCount<10||st.animating||st.deadlock||st.status!=='playing'||comboLeft()<=0) return null;
+    // 片方をタップした直後も、同じ組を示し続ける。
+    if(st.guide&&st.selectedId!=null&&[st.guide.id1,st.guide.id2].includes(st.selectedId)&&!st.hintIds.length) return st.guide;
+    var top=boardEl.getBoundingClientRect().top;
+    var best=null, bestPriority=-1, bestDistance=-1;
+    for(var move of availableMoves(st.grid,st.C,st.R)){
+      var hinted=st.hintIds.includes(move.id1)||st.hintIds.includes(move.id2);
+      var visible=[move.a,move.b].every(function(p){
+        var y=top+(displayRow(p.r,viewport)-.5+BORDER)*st.tileH;
+        return y>=st.tileH/2&&y<=innerHeight-st.tileH/2;
+      });
+      var mochi=st.grid[move.a.r][move.a.c].key==='tako';
+      // 手動ヒント、画面内、もち以外の順。同条件なら牌の中心同士が一番遠い組。
+      var priority=(hinted?4:0)+(visible?2:0)+(mochi?0:1);
+      var distance=Math.hypot((move.a.c-move.b.c)*st.tileW,(move.a.r-move.b.r)*st.tileH);
+      if(priority>bestPriority||(priority===bestPriority&&distance>bestDistance)){
+        best=move;
+        bestPriority=priority;
+        bestDistance=distance;
+      }
+    }
+    return best;
+  }
+
   function renderBoard(){
     var isEmoji=st.tileSet==='tako';
     var tw=st.tileW, th=st.tileH, ts=st.tileSize;
@@ -1896,6 +2038,8 @@
     boardEl.innerHTML='';
     Object.assign(boardEl.style,{position:'relative',width:((st.C+2*BORDER)*tw)+'px',height:((viewport.rows+2*BORDER)*th)+'px',margin:'0 auto',background:isEmoji?'transparent':'rgba(255,255,255,.4)',borderRadius:Math.round(ts*(isEmoji?0.08:0.22))+'px',boxShadow:isEmoji?'none':'inset 0 0 0 1px rgba(120,135,160,.18)'});
 
+    var guide=feverMove(viewport);
+    st.guide=guide;
     for(var r=1;r<=st.R;r++) for(var c=1;c<=st.C;c++){
       var t=st.grid[r][c]; if(!t) continue;
       var isSel=t.id===sel, isHint=hint.has(t.id), isRem=rem.has(t.id);
@@ -1905,6 +2049,8 @@
       var baseShadow=isEmoji?'none':'inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -'+lip+'px 0 #dccfae,inset 0 -'+(lip+2)+'px 1px rgba(120,95,45,.4)';
       var btn=document.createElement('button');
       btn.setAttribute('data-tile-id',t.id);
+      btn.setAttribute('aria-pressed',String(isSel));
+      if(guide&&(t.id===guide.id1||t.id===guide.id2)) btn.setAttribute('data-linked','');
       if(isRem) btn.className='removing';
       if(!st.animating&&!isHint&&selectedKey!==t.key&&easyHints.includes(t.id)){
         btn.setAttribute('data-easy','');
@@ -1917,7 +2063,11 @@
         btn.appendChild(accent);
       }
 
-      if(t.pat){
+      if(t.key==='tako'){
+        var mochi=document.querySelector('#brand-emoji .mochi').cloneNode(true);
+        mochi.classList.remove('mascot');
+        btn.appendChild(mochi);
+      } else if(t.pat){
         var side=Math.round(ts*0.9);
         var patWrap=document.createElement('span');
         Object.assign(patWrap.style,{position:'relative',zIndex:2,width:side+'px',height:side+'px'});
@@ -1938,13 +2088,25 @@
       boardEl.appendChild(btn);
     }
 
-    if(st.pathCells&&st.pathCells.length){
-      var pathStr=st.pathCells.map(function(p){ return ((p.c-0.5+BORDER)*tw)+','+((displayRow(p.r,viewport)-0.5+BORDER)*th); }).join(' ');
+    if(guide||st.pathCells.length){
+      var points=(guide?guide.path:st.pathCells).map(function(p){
+        return [(p.c-.5+BORDER)*tw,(displayRow(p.r,viewport)-.5+BORDER)*th];
+      });
+      if(guide){
+        // 牌の中心を隠さず、隣り合う2枚にも短い線を残す。
+        [0,points.length-1].forEach(function(i){
+          var end=points[i], next=points[i===0?1:i-1];
+          end[0]+=Math.sign(next[0]-end[0])*tw*.28;
+          end[1]+=Math.sign(next[1]-end[1])*th*.28;
+        });
+      }
+      var pathStr=points.join(' ');
       var svgNS='http://www.w3.org/2000/svg';
       var svg=document.createElementNS(svgNS,'svg');
       svg.setAttribute('width',(st.C+2*BORDER)*tw); svg.setAttribute('height',(viewport.rows+2*BORDER)*th);
       Object.assign(svg.style,{position:'absolute',left:0,top:0,pointerEvents:'none',zIndex:9});
-      var strokeW=Math.max(3,Math.round(ts*0.13));
+      svg.setAttribute('aria-hidden','true');
+      var strokeW=Math.max(3,Math.round(ts*(guide ? .085 : .13)));
       var halo=document.createElementNS(svgNS,'polyline');
       halo.setAttribute('points',pathStr); halo.setAttribute('fill','none'); halo.setAttribute('stroke','#ffffff');
       halo.setAttribute('stroke-width',strokeW+5); halo.setAttribute('stroke-linejoin','round'); halo.setAttribute('stroke-linecap','round');
@@ -1952,12 +2114,18 @@
       line.setAttribute('points',pathStr); line.setAttribute('fill','none'); line.setAttribute('stroke',props.accentColor||'#2b5563');
       line.setAttribute('stroke-width',strokeW); line.setAttribute('stroke-linejoin','round'); line.setAttribute('stroke-linecap','round');
       svg.appendChild(halo); svg.appendChild(line);
-      var pulse=line.cloneNode(false);
-      pulse.setAttribute('class','path-pulse');
-      pulse.setAttribute('pathLength','1');
-      pulse.setAttribute('stroke','white');
-      pulse.setAttribute('stroke-width',strokeW*.66);
-      svg.appendChild(pulse);
+      if(guide){
+        svg.id='fever-guide-line';
+        line.setAttribute('stroke','#7c25d3');
+        halo.setAttribute('stroke-width',strokeW+3);
+      } else {
+        var pulse=line.cloneNode(false);
+        pulse.setAttribute('class','path-pulse');
+        pulse.setAttribute('pathLength','1');
+        pulse.setAttribute('stroke','white');
+        pulse.setAttribute('stroke-width',strokeW*.66);
+        svg.appendChild(pulse);
+      }
       boardEl.appendChild(svg);
     }
   }
@@ -2202,7 +2370,7 @@
     updateStreak();
     if(st.combo&&comboLeft()>0){
       lastPair=isLastPair();
-      matchFx.style.setProperty('--burst-color',st.combo>=10?'#a855f7':'#00bdd4');
+      matchFx.style.setProperty('--burst-color',st.feverCount>=10?'#a855f7':'#00bdd4');
       matchFx.appendChild(comboMeter(comboLeft()));
     }
   }
@@ -2225,7 +2393,11 @@
       syncMusic(audioCtx);
     }
   });
-  if(window.ResizeObserver){ _ro=new ResizeObserver(computeSize); _ro.observe(boardWrap); }
+  // 高さが変わる再描画はResizeObserverの通知が完了してから行う。
+  if(window.ResizeObserver){
+    _ro=new ResizeObserver(function(){ requestAnimationFrame(computeSize); });
+    _ro.observe(boardWrap);
+  }
   setTimeout(function(){ applyLayoutMode(); computeSize(); },0);
 })();
 </script>
