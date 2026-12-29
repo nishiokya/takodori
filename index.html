@@ -2185,13 +2185,17 @@
 
   // ---- boot ----
   // 優先順位: URL の盤面(?b=) > 遊びかけの保存 > 新規（URLの?theme= か前回テーマ）。
+  // ただし ?theme= が保存と違うテーマを指すとき（読み物ページの「麻雀牌で遊ぶ」など）は、
+  // テーマ切り替えボタンと同じく保存を使わずそのテーマで新しく始める。
   var urlBoard=readUrlBoard(), save=loadSave();
   if(urlBoard){
     var sameAsSave = save && save.seed===urlBoard.seed && save.tileSet===urlBoard.theme && save.C===urlBoard.C && save.R===urlBoard.R;
     st = (sameAsSave && restoreState(save)) || freshState(urlBoard.difficulty, urlBoard.theme, urlBoard.seed, {C:urlBoard.C, R:urlBoard.R});
   } else {
-    var bootTheme=readUrlTheme()||loadTheme();
-    st = restoreState(save) || freshState(loadSize(bootTheme), bootTheme);
+    var urlTheme=readUrlTheme(), bootTheme=urlTheme||loadTheme();
+    var useSave = save && (!urlTheme || save.tileSet===urlTheme);
+    if(urlTheme) saveTheme(urlTheme);
+    st = (useSave && restoreState(save)) || freshState(loadSize(bootTheme), bootTheme);
   }
   if(st.combo){
     if(comboLeft()<=0) st.runBonus=0;
