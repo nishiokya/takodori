@@ -6,8 +6,8 @@ This is a dependency-free static browser game.
 
 - `index.html`: the complete application, including markup, CSS, game logic, inline SVG artwork, persistence, and sharing behavior.
 - `README.md`: gameplay rules, feature documentation, and technical overview.
-- `sitemap.xml`: the canonical top page plus the guide pages `/rules/`, `/tips/`, `/mahjong/`.
-- `rules/` `tips/` `mahjong/` (`index.html` each) + `guide.css`: static Japanese guide pages for search (rules with SVG diagrams, strategy, mahjong tiles). Each has its own canonical and links back to the game. Keep their facts (tile counts, hint penalty, combo rules) in sync with `index.html`.
+- `sitemap.xml`: the canonical top page plus the guide pages `/rules/`, `/tips/`, `/mahjong/`, `/fever/`.
+- `rules/` `tips/` `mahjong/` `fever/` (`index.html` each) + `guide.css`: static Japanese guide pages for search (rules with SVG diagrams, strategy, mahjong tiles, combo and Fever scoring). Each has its own canonical and links back to the game. Keep their facts (tile counts, hint penalty, combo rules) in sync with `index.html`.
 - `og.svg` / `og.png`: Open Graph image source and render. Regenerate with `rsvg-convert -w 1200 -h 630 og.svg -o og.png`.
 - `favicon.svg` / `favicon-32.png` / `apple-touch-icon.png`: site icons. The PNGs are rendered from `favicon.svg` with `rsvg-convert -w <size> -h <size> favicon.svg -o <file>`.
 
