@@ -72,7 +72,7 @@
       "name": "二角どりを攻略するコツはありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "外周の牌と、盤面の内側に通り道を作れるペアを優先するのがコツです。迷ったときはヒントを使えますが、通常はスコアが4分の1減ります。Easyでは減点されません。"
+        "text": "外周の牌と、盤面の内側に通り道を作れるペアを優先するのがコツです。迷ったときはヒントを使えますが、通常はスコアが4分の1減ります。ガイドありでは減点されません。"
       }
     },
     {
@@ -127,48 +127,7 @@
   /* 盤面を1画面に収める: 高さを可視ビューポートに固定し、はみ出しを隠す。
      これで boardWrap(flex:1) が残り高さに収まり、computeSize がタイルを縮めて全体が1画面に入る。 */
   .app-root{height:100vh;height:-webkit-fill-available;height:100dvh;overflow:hidden}
-  /* スコア類は常に盤面の下に流す。操作リンク（遊び方/履歴/シェア）はヘッダー行の右側に置く。 */
   .stat-row{padding-top:1px;}
-  #btn-layout{display:none}
-  #btn-sound{
-    display:grid;place-items:center;border:0;border-radius:10px;background:white;color:#0e7490;
-    width:34px;height:34px;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);
-  }
-  #btn-sound[aria-pressed=true] .mute-icon,#btn-sound[aria-pressed=false] .waves{display:none}
-  #btn-sound[aria-pressed=false]{background:#eef1f6;color:#67758a}
-  #fs-bar #btn-sound{margin-left:auto}
-  #fs-bar #btn-sound + #fs-hint{margin-left:0}
-  @media(max-width:340px){
-    #brand-emoji{display:none}
-    .app-root .hdr #btn-language{padding:6px 3px;font-size:11px}
-    html:lang(en) .app-root .hdr .pill{padding:6px 3px !important}
-  }
-  @media(max-width:430px){
-    html:lang(en) #brand-emoji{display:none}
-    html:lang(en) .brand-title{font-size:15px !important}
-    html:lang(en) .pill{font-size:11px !important}
-    .app-root .hdr{column-gap:4px !important}
-    .app-root .pill{padding:6px !important}
-    #btn-language{padding:6px}
-  }
-  #btn-language{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;padding:6px 9px;border-radius:10px;background:#fff;color:#0e7490;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap}
-  /* 中くらい幅まで: ヘッダーがはみ出さないよう TAKO TORI 副題を隠し、操作リンクをアイコンのみに縮める。 */
-  @media (max-width:600px){
-    .brand-sub{display:none !important}
-    /* 操作ボタンは丸ごと2行目にフル幅で回り込ませ、4等分。min-width:0 で縮められるようにして右端の切れを防ぐ。 */
-    #hdr-actions{order:9 !important;width:100% !important;margin-left:0 !important;gap:6px !important;font-size:12px !important}
-    #hdr-actions .lbl{display:inline !important}
-    #hdr-actions button{flex:1 1 0 !important;min-width:0 !important;justify-content:center !important;padding:9px 2px !important;font-size:12px !important;gap:4px !important;box-shadow:0 1px 4px rgba(0,0,0,.12) !important;overflow:hidden !important}
-    #btn-layout{display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;padding:9px 2px;border-radius:10px;background:#fff;color:#0e7490;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap;flex:1 1 0;min-width:0}
-  }
-  /* スマホ: ヘッダーは1行に収める。スコア類は盤面の下へ。 */
-  @media (max-width:540px){
-    .hdr{padding:6px 8px 2px !important;gap:4px 8px !important}
-    .brand-emoji{font-size:18px !important}
-    .brand-title{font-size:18px !important}
-    .pill-group{padding:3px !important}
-    .pill{padding:6px 10px !important;font-size:12px !important}
-  }
   @media (max-width:480px){
     .stat-row{gap:5px !important;justify-content:center;padding:1px 8px 0 !important;}
     .stat-card{min-width:0 !important;padding:3px 7px !important;border-radius:10px !important}
@@ -177,27 +136,53 @@
     .stat-row{padding-bottom:max(2px,env(safe-area-inset-bottom)) !important}
     .stat-row .ctl{padding:9px 16px !important;font-size:14px !important;min-width:88px;justify-content:center;display:inline-flex;align-items:center}
   }
-  @media(max-width:399px){
-    html:lang(en) #hdr-actions button{font-size:10px !important;gap:1px !important;white-space:nowrap}
+  /* 操作設定はメニューへ。盤面の上はガイドの状態とメニューだけ。 */
+  .hdr{justify-content:space-between;flex-wrap:wrap}
+  .hdr > div:first-child{min-width:0}
+  #hdr-controls{display:flex;align-items:center;gap:5px;margin-left:auto;flex-shrink:0}
+  #btn-easy,#btn-menu{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;border:0;border-radius:11px;
+    padding:8px 10px;min-height:34px;line-height:1.2;font-family:inherit;font-size:12px;font-weight:800;
+    white-space:nowrap;cursor:pointer;background:#fff;color:#385365;box-shadow:0 1px 4px #164e6320;
   }
+  #btn-easy[aria-pressed=true]{background:#08675d;color:#fff}
+  #btn-menu{background:#eef1f6;color:#0e7490}
+  #fs-bar #btn-menu{margin-left:auto;width:34px;height:34px;min-height:0;padding:0;font-size:18px}
+  #fs-bar #menu-label{display:none}
+  #fs-bar #btn-menu + #fs-hint{margin-left:0}
   #play-options{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 0}
-  #btn-easy{
-    display:inline-flex;align-items:center;gap:6px;border:0;border-radius:16px;padding:5px 10px;
-    line-height:1.4;font-family:inherit;font-size:12px;font-weight:800;white-space:nowrap;
-    cursor:pointer;background:#fff;color:#385365;box-shadow:0 1px 4px #164e6320;
+  @media(max-width:720px){#tagline{display:none}body:not([data-streak]) #play-options{display:none}}
+  @media(max-width:600px){.brand-sub{display:none !important}}
+  @media(max-width:540px){
+    .hdr{padding:6px 8px 2px !important;gap:4px !important}
+    .brand-emoji{font-size:18px !important}
+    .brand-title{font-size:18px !important}
+    #btn-easy,#btn-menu{padding:7px 8px}
   }
-  #btn-easy::before{content:"";width:26px;height:16px;border-radius:9px;background:radial-gradient(circle at 8px center,white 5px,transparent 6px),#94a3b8}
-  #btn-easy[aria-pressed=true]{background:#08675d;color:white}
-  #btn-easy[aria-pressed=true]::before{background:radial-gradient(circle at 18px center,white 5px,transparent 6px),#20c997}
-  #fs-bar #btn-easy{margin-left:auto;height:32px;padding:4px 7px;gap:4px}
-  #fs-bar #btn-easy + #btn-sound{margin-left:0}
-  #fs-bar #easy-label{display:none}
-  @media(max-width:720px){#tagline{display:none}}
-  @media(max-width:380px){
-    body.immersive #fs-bar{gap:4px}
-    #fs-bar .fs-stat{gap:2px;letter-spacing:0}
-    #fs-bar #btn-easy::before{display:none}
+  @media(max-width:360px){#brand-emoji{display:none}.brand-title{font-size:16px !important}#btn-menu{padding:7px 10px}#menu-label{display:none}}
+  @media(max-width:380px){body.immersive #fs-bar{gap:4px}#fs-bar .fs-stat{gap:2px;letter-spacing:0}}
+  #menu-dialog{position:fixed;width:min(380px,calc(100% - 24px));max-height:calc(100dvh - 28px);border:0;border-radius:20px;padding:0;color:#1f2937;background:#fff;box-shadow:0 20px 50px #1f293748;overflow-y:auto;font-family:inherit}
+  #menu-dialog::backdrop{background:#0f172a8c;backdrop-filter:blur(3px)}
+  .menu-panel{padding:16px}
+  .menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .menu-head h2{margin:0;font-size:19px}
+  .menu-panel h3{font-size:13px;margin:14px 0 6px;color:#486273}
+  .menu-panel p{font-size:12px;line-height:1.5;color:#526a79;margin:6px 0}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .menu-grid button,.menu-choice,#btn-menu-close{
+    min-width:0;min-height:42px;border:1px solid #dbe5ea;border-radius:11px;padding:8px;
+    background:#f4f8fa;color:#234658;font-family:inherit;font-size:13px;font-weight:700;line-height:1.3;cursor:pointer
   }
+  .menu-choice[aria-pressed=true]{background:#08675d;color:white;border-color:#08675d}
+  #theme-group button{flex:1;min-height:38px}
+  #btn-menu-close{min-width:38px;font-size:20px;padding:4px}
+  #btn-sound{display:flex;align-items:center;justify-content:center;gap:6px}
+  #btn-sound svg{width:20px;height:20px}
+  #btn-sound[aria-pressed=true] .mute-icon,#btn-sound[aria-pressed=false] .waves{display:none}
+  #btn-sound[aria-pressed=false]{background:#eef1f6;color:#67758a}
+  #btn-layout{display:none}
+  @media(max-width:600px) and (orientation:portrait){#btn-layout{display:block}}
+  body.immersive #btn-layout{display:none !important}
   #board [data-easy]{
     outline:3px solid #008572;outline-offset:-2px;z-index:4 !important;
   }
@@ -270,7 +255,7 @@
   }
   @media(max-height:570px){.result-mochi{height:44px}#mochi-reels .mochi{width:36px;height:36px}}
   #fever-badge,#fs-fever{display:none}
-  body[data-streak] #tagline,body[data-streak] #easy-label{display:none}
+  body[data-streak] #tagline{display:none}
   body[data-streak] #fever-badge{
     display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;
     height:26px;border-radius:16px;color:#fff;font-size:13px;font-weight:900;
@@ -423,6 +408,16 @@
   .ctl-new:hover{background:#374151}
   .brand-keywords{font-size:11px;font-weight:700;letter-spacing:0;color:#5f8790}
   .guide-content{background:#fff;border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:overlayPop .3s cubic-bezier(.2,1.1,.3,1);max-width:680px;width:100%;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;user-select:text}
+  .guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+  .guide-card{min-width:0;border:1px solid #dbe5ea;border-radius:14px;padding:10px;background:#f4f9fb}
+  .guide-card svg{display:block;width:100%;height:auto;max-height:64px}
+  .guide-card h3{font-size:14px;margin:5px 0 3px;color:#0f4d62;line-height:1.4}
+  .guide-card p{font-size:12px;margin:0;line-height:1.55;overflow-wrap:anywhere}
+  .guide-card--fever{background:#faf5ff;border-color:#d8c5ef}
+  .guide-card--fever h3,.guide-card--fever a{color:#6d28d9}
+  .guide-card a{display:inline-block;font-size:12px;font-weight:700;margin-top:5px}
+  .guide-more{margin-top:10px}
+  @media(max-width:380px){.guide-card{padding:8px}.guide-cards{gap:7px}}
   .guide-content h2{font-size:20px;margin:0 36px 14px 0;color:#1f2937}
   .guide-content h3{font-size:16px;margin:20px 0 7px;color:#0e7490}
   .guide-content p,.guide-content li{font-size:13px;line-height:1.75;color:#4b5563}
@@ -543,27 +538,15 @@
       </h1>
       <span class="brand-sub" style="font-size:11px;font-weight:700;letter-spacing:.22em;color:#7fb6c2;">TAKO TORI</span>
     </div>
-    <div id="theme-group" class="pill-group" style="display:flex;gap:3px;background:#eef1f6;padding:4px;border-radius:13px;"></div>
-    <button id="btn-language" type="button" aria-label="Switch to English">English</button>
-    <button id="btn-sound" type="button" aria-label="効果音" aria-pressed="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
-        <path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
-        <path class="mute-icon" d="m16 10 5 5m0-5-5 5"/>
-      </svg>
-    </button>
-    <div id="hdr-actions" style="display:flex;gap:6px 10px;align-items:center;margin-left:auto;font-size:12px;font-weight:700;color:#7fb6c2;">
-      <button id="btn-layout" type="button">▣ 1画面</button>
-      <button id="btn-guide" style="border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;padding:6px 11px;border-radius:10px;background:#fff;color:#0e7490;display:inline-flex;align-items:center;gap:5px;">？<span class="lbl">遊び方</span></button>
-      <button id="btn-history" style="border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;padding:6px 11px;border-radius:10px;background:#eef1f6;color:#0e7490;display:inline-flex;align-items:center;gap:5px;">🕓<span class="lbl">履歴</span></button>
-      <button id="btn-share" style="border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;padding:6px 11px;border-radius:10px;background:#1f2937;color:#fff;display:inline-flex;align-items:center;gap:5px;">𝕏<span class="lbl">シェア</span></button>
+    <div id="hdr-controls">
+      <button id="btn-easy" type="button" aria-pressed="true">★ ガイドあり</button>
+      <button id="btn-menu" type="button" aria-label="メニュー" aria-haspopup="dialog" aria-controls="menu-dialog">☰<span id="menu-label">メニュー</span></button>
     </div>
   </div>
 
   <div id="play-options">
     <p id="tagline" style="margin:0;font-size:11px;font-weight:500;color:#5f8790;">無料・広告なしで遊べる二角どり（四川省風）・麻雀牌パズル</p>
     <span id="fever-badge"></span>
-    <button id="btn-easy" type="button" aria-pressed="false">Easy<span id="easy-label">消せるペアの片方を自動表示</span></button>
   </div>
 
   <div id="bd-banner" role="status"></div>
@@ -603,6 +586,35 @@
   </div>
   <div id="fs-toast"></div>
   <div id="fever-call" role="status"></div>
+
+  <dialog id="menu-dialog" aria-labelledby="menu-title">
+    <div class="menu-panel">
+      <div class="menu-head"><h2 id="menu-title">メニュー</h2><button id="btn-menu-close" type="button" aria-label="メニューを閉じる">✕</button></div>
+      <h3 id="menu-mode-title">遊び方</h3>
+      <div class="menu-grid" role="group" aria-labelledby="menu-mode-title">
+        <button id="btn-mode-guided" class="menu-choice" type="button" aria-pressed="true">★ ガイドあり</button>
+        <button id="btn-mode-solo" class="menu-choice" type="button" aria-pressed="false">自力で解く</button>
+      </div>
+      <p id="menu-mode-note">ガイドありは緑の星で消せるペアの片方を表示。自力で解く場合は星なし。確変の紫の案内はどちらでも出ます。自力で解いた記録にするには、ガイドをオフにして新規ゲームを始めてください。</p>
+      <h3 id="menu-theme-title">テーマ</h3>
+      <div id="theme-group" class="pill-group" style="display:flex;gap:3px;background:#eef1f6;padding:4px;border-radius:13px;"></div>
+      <h3 id="menu-settings-title">設定・その他</h3>
+      <div class="menu-grid">
+    <button id="btn-sound" type="button" aria-label="効果音" aria-pressed="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+        <path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+        <path class="mute-icon" d="m16 10 5 5m0-5-5 5"/>
+      </svg>
+    <span id="menu-sound-label">音</span></button>
+        <button id="btn-language" type="button" aria-label="Switch to English">English</button>
+        <button id="btn-layout" type="button">▣ 全画面</button>
+        <button id="btn-guide" type="button">？ <span class="lbl">遊び方</span></button>
+        <button id="btn-history" type="button">🕓 <span class="lbl">履歴</span></button>
+        <button id="btn-share" type="button">𝕏 <span class="lbl">シェア</span></button>
+      </div>
+    </div>
+  </dialog>
 
   <div id="win-overlay" style="display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);padding:20px;">
     <div id="confetti" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;"></div>
@@ -669,6 +681,14 @@
         海の生きものを集める「タコどり」と、本格的な「麻雀牌パズル」の2テーマで遊べます。
       </p>
 
+      <div class="guide-cards">
+        <div class="guide-card guide-card--match"><svg viewBox="0 0 150 62" aria-hidden="true" focusable="false"><path d="M31 40 V10 H119 V40" stroke="#0e9f6e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="25" width="30" height="30" rx="6" fill="white" stroke="#0e9f6e" stroke-width="2"/><text x="31" y="46" text-anchor="middle" font-size="17">🐙</text><rect x="60" y="25" width="30" height="30" rx="6" fill="white" stroke="#a5c7d4" stroke-width="2"/><text x="75" y="46" text-anchor="middle" font-size="17">🦀</text><rect x="104" y="25" width="30" height="30" rx="6" fill="white" stroke="#0e9f6e" stroke-width="2"/><text x="119" y="46" text-anchor="middle" font-size="17">🐙</text></svg><h3 id="guide-card-match-title">同じ牌を2枚つなぐ</h3><p id="guide-card-match-body">線は2回まで曲がれます。盤面の外側もOK。</p></div>
+        <div class="guide-card guide-card--easy"><svg viewBox="0 0 150 62" aria-hidden="true" focusable="false"><rect x="20" y="16" width="30" height="30" rx="6" fill="white" stroke="#0e9f6e" stroke-width="2"/><text x="35" y="37" text-anchor="middle" font-size="17">🐙</text><rect x="60" y="16" width="30" height="30" rx="6" fill="white" stroke="#a5c7d4" stroke-width="2"/><text x="75" y="37" text-anchor="middle" font-size="17">🦀</text><rect x="100" y="16" width="30" height="30" rx="6" fill="white" stroke="#a5c7d4" stroke-width="2"/><text x="115" y="37" text-anchor="middle" font-size="17">🐙</text><circle cx="44" cy="17" r="10" fill="#00865c"/><text x="44" y="21" text-anchor="middle" font-size="13" fill="white">★</text></svg><h3 id="guide-card-easy-title">ガイドありで探しやすく</h3><p id="guide-card-easy-body">緑の星は消せるペアの片方。上のガイドボタンで切替。ガイドありならヒントも減点なし。</p></div>
+        <div class="guide-card guide-card--fever"><svg viewBox="0 0 150 62" aria-hidden="true" focusable="false"><rect x="4" y="4" width="142" height="54" rx="14" fill="#f1e5ff"/><path d="M27 41 V10 H83 V41" stroke="#8b5cf6" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="12" y="25" width="30" height="30" rx="6" fill="white" stroke="#8b5cf6" stroke-width="2"/><use href="#mochi" x="14" y="27" width="26" height="26"/><rect x="68" y="25" width="30" height="30" rx="6" fill="white" stroke="#8b5cf6" stroke-width="2"/><use href="#mochi" x="70" y="27" width="26" height="26"/><text x="119" y="40" text-anchor="middle" font-size="20" font-weight="900" fill="#6d28d9">×3</text></svg><h3 id="guide-card-fever-title">10コンボで確変！</h3><p id="guide-card-fever-body">10秒以内に次のペアを消す。確変は得点3倍、紫の線で案内。</p></div>
+        <div class="guide-card guide-card--shuffle"><svg viewBox="0 0 150 62" aria-hidden="true" focusable="false"><rect x="8" y="16" width="30" height="30" rx="6" fill="white" stroke="#a5c7d4" stroke-width="2"/><text x="23" y="37" text-anchor="middle" font-size="17">🦀</text><rect x="42" y="16" width="30" height="30" rx="6" fill="white" stroke="#a5c7d4" stroke-width="2"/><text x="57" y="37" text-anchor="middle" font-size="17">🐙</text><text x="80" y="41" text-anchor="middle" font-size="30" fill="#0e7490">⇄</text><rect x="110" y="16" width="30" height="30" rx="6" fill="white" stroke="#0e9f6e" stroke-width="2"/><text x="125" y="37" text-anchor="middle" font-size="17">🐙</text></svg><h3 id="guide-card-shuffle-title">手づまりでも続ける</h3><p id="guide-card-shuffle-body">消せる組がなくなったら、並べ替えて再挑戦。</p></div>
+      </div>
+      <details class="guide-more">
+        <summary id="guide-more-label">詳しいルール・攻略・よくある質問</summary>
       <section aria-labelledby="rules-title">
         <h3 id="rules-title">二角どりのルール</h3>
         <ol>
@@ -677,7 +697,7 @@
           <li>線は空きマスと盤面の外側だけを通り、ほかの牌をまたぐことはできません。</li>
           <li>盤面の牌をすべて消すとクリアです。消せるペアがなくなっても、並べ替えて続けられます。</li>
         </ol>
-        <p id="fever-guide">10秒以内に次のペアを消すとコンボが続きます。10組で「TAKO FEVER」に入り、得点が3倍に。もちが紫の線で消せるペアを1組ずつ案内します。突入後は10組ごとに50%で通常に戻ります。コンボは続き、さらに10組で再突入できます。上部のスピーカーでBGMと効果音をまとめて消音できます。</p>
+        <p id="fever-guide">10秒以内に次のペアを消すとコンボが続きます。10組で「TAKO FEVER」に入り、得点が3倍に。もちが紫の線で消せるペアを1組ずつ案内します。突入後は10組ごとに50%で通常に戻ります。コンボは続き、さらに10組で再突入できます。メニューの音設定でBGMと効果音をまとめて消音できます。</p>
       </section>
 
       <section aria-labelledby="tips-title">
@@ -686,7 +706,7 @@
           <li><strong>外周から探す：</strong>盤面の外側を回る線が使えるため、端にある同じ牌は消しやすい候補です。</li>
           <li><strong>通り道を作る：</strong>内側の牌を消して縦横の空間を広げると、新しいペアがつながりやすくなります。</li>
           <li><strong>同じ牌が多いときは先を読む：</strong>どの組み合わせを残すと次の通路が開くかを考えます。</li>
-          <li><strong>迷ったらヒント：</strong>通常は片方の牌を拡大し、スコアが4分の1減ります。Easyでは最大3組の片方に緑の星印が付き、消すたびに更新されます。ヒントは何度でも無料です。</li>
+          <li><strong>迷ったらヒント：</strong>通常は片方の牌を拡大し、スコアが4分の1減ります。ガイドあり（Easy）では最大3組の片方に緑の星印が付き、消すたびに更新されます。ヒントは何度でも無料です。</li>
           <li><strong>手づまりでもやり直せる：</strong>消せる組み合わせが無くなったら「並べ替えて続ける」で、残った牌をシャッフルして同じ盤面を続けられます。</li>
         </ul>
       </section>
@@ -703,7 +723,7 @@
         </details>
         <details>
           <summary>二角どりを攻略するコツはありますか？</summary>
-          <p>外周の牌と、盤面の内側に通り道を作れるペアを優先するのがコツです。迷ったときはヒントを使えます（通常はスコアが4分の1減り、Easyでは減点されません）。</p>
+          <p>外周の牌と、盤面の内側に通り道を作れるペアを優先するのがコツです。迷ったときはヒントを使えます（通常はスコアが4分の1減り、ガイドありでは減点されません）。</p>
         </details>
         <details>
           <summary>手づまりになったら終わりですか？</summary>
@@ -718,6 +738,8 @@
           <p>遊びかけの盤面、スコア、経過時間はブラウザ内に自動保存され、同じブラウザで続きから再開できます。</p>
         </details>
       </section>
+
+      </details>
 
       <p id="guide-links">
         くわしい読み物：<a href="/rules/">二角どりのルール（図解）</a>・<a href="/tips/">攻略のコツ8つ</a>・<a href="/mahjong/">麻雀牌の種類と見分け方</a>・<a href="/fever/">コンボ・確変攻略</a>
@@ -788,8 +810,14 @@
     ['meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(s){ var e=document.querySelector(s); if(e) e.content=EN.description; });
     var locale=document.querySelector('meta[property="og:locale"]'); if(locale) locale.content='en_US';
     document.getElementById('brand-title').innerHTML=EN.brand;
-    setText('fever-guide','Match another pair within 10 seconds to keep your combo going. Match 10 pairs to enter TAKO FEVER for triple points and a purple line linking one playable pair. Every 10 more pairs, Fever has a 50% chance of ending. Your combo continues, and 10 more pairs restart Fever. Tap the speaker to mute music and effects.');
-    setText('easy-label','Auto-hint one tile per pair');
+    setText('fever-guide','Match another pair within 10 seconds to keep your combo going. Match 10 pairs to enter TAKO FEVER for triple points and a purple line linking one playable pair. Every 10 more pairs, Fever has a 50% chance of ending. Your combo continues, and 10 more pairs restart Fever. Use the menu’s Sound button to mute music and effects.');
+    setText('menu-title','Menu'); setText('menu-label','Menu');
+    document.getElementById('btn-menu').setAttribute('aria-label','Menu');
+    document.getElementById('btn-menu-close').setAttribute('aria-label','Close menu');
+    setText('menu-mode-title','Play mode'); setText('menu-theme-title','Theme'); setText('menu-settings-title','Settings and more');
+    setText('btn-mode-guided','★ Guided'); setText('btn-mode-solo','Play unaided');
+    setText('menu-mode-note','Guided play marks one tile of a playable pair with a green star. Play unaided hides the stars. The purple Fever guide appears in both modes. For an unaided record, switch off guidance before starting a new board.');
+    setText('menu-sound-label','Sound');
     setText('tagline',EN.tagline); setText('remaining-label',EN.remaining); setText('btn-new',EN.newGame); setText('btn-hint',EN.hint);
     setText('fs-left-label',EN.remaining);
     document.getElementById('btn-fs-exit').setAttribute('aria-label',EN.fsExit);
@@ -806,15 +834,20 @@
     document.getElementById('guide-title').textContent='How to play TAKO TORI';
     var article=document.querySelector('.guide-content');
     article.querySelector(':scope > p').innerHTML='TAKO TORI is a free browser puzzle based on Shisen-Sho rules. Play with either colorful sea creatures or traditional mahjong tiles.';
+    setText('guide-card-match-title',"Match two identical tiles"); setText('guide-card-match-body',"The line can turn twice and go around the board.");
+    setText('guide-card-easy-title',"Guided play"); setText('guide-card-easy-body',"A green star marks one tile of a playable pair. Toggle guidance at the top. Hints are free.");
+    setText('guide-card-fever-title',"10 combos: TAKO FEVER!"); setText('guide-card-fever-body',"Match within 10 seconds. Fever triples points and guides one pair.");
+    setText('guide-card-shuffle-title',"No moves? Keep playing"); setText('guide-card-shuffle-body',"Shuffle the remaining tiles to continue.");
+    setText('guide-more-label','Detailed rules, tips and FAQ');
     document.getElementById('rules-title').textContent='Rules';
     document.getElementById('rules-title').nextElementSibling.innerHTML='<li>Tap or click two tiles with the same picture.</li><li>They disappear when a line with no more than two turns can connect them.</li><li>The line may pass only through empty spaces or around the outside of the board. It cannot cross another tile.</li><li>Clear every tile to win. If no removable pairs remain you can shuffle and keep playing.</li>';
     document.getElementById('tips-title').textContent='Tips';
-    document.getElementById('tips-title').nextElementSibling.innerHTML='<li><strong>Check the edges:</strong> Tiles near an edge can often connect around the outside.</li><li><strong>Open paths:</strong> Remove inner tiles to create clear horizontal and vertical routes.</li><li><strong>Plan duplicate matches:</strong> When several identical tiles remain, consider which pairing opens the best route.</li><li><strong>Use a hint:</strong> A hint highlights one tile and costs a quarter of your score. Easy marks one tile in up to three pairs after each match. Hints are free in Easy.</li><li><strong>No moves is not the end:</strong> Choose “Shuffle and continue” to rearrange the remaining tiles and keep the same board.</li>';
+    document.getElementById('tips-title').nextElementSibling.innerHTML='<li><strong>Check the edges:</strong> Tiles near an edge can often connect around the outside.</li><li><strong>Open paths:</strong> Remove inner tiles to create clear horizontal and vertical routes.</li><li><strong>Plan duplicate matches:</strong> When several identical tiles remain, consider which pairing opens the best route.</li><li><strong>Use a hint:</strong> A hint highlights one tile and costs a quarter of your score. Guided play marks one tile in up to three pairs after each match. Hints are free in guided mode.</li><li><strong>No moves is not the end:</strong> Choose “Shuffle and continue” to rearrange the remaining tiles and keep the same board.</li>';
     document.getElementById('faq-title').textContent='Frequently asked questions';
-    var details=article.querySelectorAll('details'), faq=[
+    var details=article.querySelectorAll('section[aria-labelledby="faq-title"] details'), faq=[
       ['What kind of game is Shisen-Sho?','It is a puzzle where matching tiles are removed when they can be connected by a line that turns no more than twice.'],
       ['Is it free to play?','Yes. It is free and ad-free, with no registration or download required. Play in a browser on a phone or computer.'],
-      ['Do you have any strategy tips?','Start with edge tiles and pairs that open routes through the center. You can also use a hint, which is free in Easy and costs a quarter of your score otherwise.'],
+      ['Do you have any strategy tips?','Start with edge tiles and pairs that open routes through the center. You can also use a hint, which is free in guided mode and costs a quarter of your score otherwise.'],
       ['Is the game over when no moves are left?','No. Choose “Shuffle and continue” to rearrange the remaining tiles and keep playing the same board. It only ends when shuffling cannot open a move.'],
       ['Can I play with mahjong tiles?','Yes. Switch between the sea-creature theme and a mahjong theme with suits, honor tiles, and flower tiles.'],
       ['Can I save a game in progress?','Yes. Your board, score, and elapsed time are saved automatically in this browser so you can continue later.']
@@ -1210,20 +1243,33 @@
   }
 
   var easyButton=document.getElementById('btn-easy');
-  var easyOn=readJson('nitako_easy')===true;
+  var savedEasy=readJson('nitako_easy');
+  // 新規プレイヤーはガイドあり。明示設定または進行中の盤面は従来の選択を尊重する。
+  var easyOn=typeof savedEasy==='boolean'?savedEasy:!loadSave();
+  if(typeof savedEasy!=='boolean') writeJson('nitako_easy',easyOn);
   var easyHints=[], easyIndex=0;
-  easyButton.setAttribute('aria-pressed',String(easyOn));
-  easyButton.setAttribute('aria-label',lang==='en'?'Easy: automatic hints':'Easy 自動ヒント');
-  easyButton.onclick=function(){
-    easyOn=!easyOn;
-    writeJson('nitako_easy',easyOn);
+  function updateEasyButtons(){
+    easyButton.textContent=lang==='en'?(easyOn?'★ Guided':'Unaided'):(easyOn?'★ ガイドあり':'自力で解く');
     easyButton.setAttribute('aria-pressed',String(easyOn));
+    easyButton.setAttribute('aria-label',lang==='en'?'Automatic guidance':'自動ガイド');
+    document.getElementById('btn-mode-guided').setAttribute('aria-pressed',String(easyOn));
+    document.getElementById('btn-mode-solo').setAttribute('aria-pressed',String(!easyOn));
+  }
+  function setEasyMode(on){
+    if(easyOn===on) return;
+    easyOn=on;
+    writeJson('nitako_easy',easyOn);
+    updateEasyButtons();
     if(st.animating) return;
     st.hintIds=[];
     refreshEasyHints();
     renderBoard();
     saveGame();
-  };
+  }
+  updateEasyButtons();
+  easyButton.onclick=function(){ setEasyMode(!easyOn); };
+  document.getElementById('btn-mode-guided').onclick=function(){ setEasyMode(true); closeMenu(); };
+  document.getElementById('btn-mode-solo').onclick=function(){ setEasyMode(false); closeMenu(); };
 
   function hintSide(m){
     return m.a.r<m.b.r || (m.a.r===m.b.r && m.a.c>m.b.c) ? m.id1 : m.id2;
@@ -1277,6 +1323,7 @@
     soundButton.setAttribute('aria-label',lang==='en'?'Music and sound effects':'BGMと効果音');
     soundButton.setAttribute('aria-pressed',String(soundOn));
     soundButton.title=lang==='en'?(soundOn?'Mute':'Enable sound'):(soundOn?'消音する':'効果音を出す');
+    setText('menu-sound-label',lang==='en'?(soundOn?'Sound on':'Sound off'):(soundOn?'音オン':'消音中'));
   }
   updateSoundButton();
   // 明示的にオンにしたときだけ、対応するSafariでメディア再生用の音声経路を使う。
@@ -1304,7 +1351,7 @@
     stopAudio();
     soundOn=false;
     updateSoundButton();
-    toast(lang==='en'?'Tap the speaker to retry sound':'音声を再試行するにはスピーカーをタップ');
+    toast(lang==='en'?'Open Menu and toggle Sound to retry':'音声を再試行するにはメニューの音設定を切替');
   }
   async function playEffect(kind,combo){
     if(!soundOn||document.hidden) return;
@@ -1775,9 +1822,9 @@
     opt=opt||{};
     if(on===immersive) return;
     immersive=on;
-    document.getElementById(on?'fs-hint':'hdr-actions').before(soundButton);
-    if(on) soundButton.before(easyButton);
-    else document.getElementById('play-options').appendChild(easyButton);
+    closeMenu();
+    if(on) document.getElementById('fs-hint').before(menuButton);
+    else document.getElementById('hdr-controls').appendChild(menuButton);
     document.body.classList.toggle('immersive',on);
     applyLayoutMode();
     computeSize();
@@ -1922,7 +1969,8 @@
       btn.className='pill';
       btn.textContent=d.label;
       Object.assign(btn.style,pillStyle(st.tileSet===d.k));
-      btn.onclick=function(){ setTheme(d.k); };
+      btn.setAttribute('aria-pressed',String(st.tileSet===d.k));
+      btn.onclick=function(){ closeMenu(); setTheme(d.k); };
       tg.appendChild(btn);
     });
   }
@@ -2197,7 +2245,7 @@
         setText('final-streak',lang==='en'
           ?(EN.todayCount.replace('{n}',rec.today)+(rec.days>=2?EN.streakDays.replace('{n}',rec.days):''))
           :('今日 '+rec.today+'回クリア'+(rec.days>=2?' · '+rec.days+'日つづけて遊んでるね':'')));
-        var assists=st.easyUsed?['Easy']:[];
+        var assists=st.easyUsed?[lang==='en'?'Guided':'ガイドあり']:[];
         if(st.hints||st.shuffles){
           assists.push(lang==='en'?EN.assist.replace('{h}',st.hints).replace('{s}',st.shuffles||0)
             :'ヒント '+st.hints+' · 並べ替え '+(st.shuffles||0));
@@ -2237,7 +2285,7 @@
       var badge=rec.cleared
         ?'<span style="font-size:10px;font-weight:800;color:#fff;background:#2e9e6b;border-radius:6px;padding:2px 6px;">'+(lang==='en'?EN.cleared:'クリア')+'</span>'
         :'<span style="font-size:10px;font-weight:800;color:#fff;background:#ea580c;border-radius:6px;padding:2px 6px;">'+(lang==='en'?EN.stuck:'手づまり')+'</span>';
-      var marks=((rec.peak|0)?' · MAX '+(rec.peak|0):'')+(rec.easyUsed?' · Easy':'')+((rec.hints|0)?' 💡'+(rec.hints|0):'')+((rec.shuffles|0)?' 🔀'+(rec.shuffles|0):'');
+      var marks=((rec.peak|0)?' · MAX '+(rec.peak|0):'')+(rec.easyUsed?(lang==='en'?' · Guided':' · ガイドあり'):'')+((rec.hints|0)?' 💡'+(rec.hints|0):'')+((rec.shuffles|0)?' 🔀'+(rec.shuffles|0):'');
       line1.innerHTML=(THEME_EMOJI[rec.tileSet]||'🐙')+' '+badge+' <span style="color:#6b7280;font-weight:700;">TIME '+fmt(rec.timeSec)+' / SCORE '+rec.score+marks+'</span>';
       var line2=document.createElement('div');
       line2.style.cssText='font-size:11px;color:#9aa6b6;font-weight:600;margin-top:2px;font-family:ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
@@ -2252,6 +2300,7 @@
     });
   }
   function openHistory(){
+    closeMenu();
     document.getElementById('hist-cur-code').textContent=encodeCode(st);
     document.getElementById('hist-code-err').style.display='none';
     document.getElementById('hist-code-input').value='';
@@ -2259,7 +2308,7 @@
     document.getElementById('history-overlay').style.display='flex';
   }
   function closeHistory(){ document.getElementById('history-overlay').style.display='none'; }
-  function openGuide(){ document.getElementById('guide-overlay').style.display='flex'; }
+  function openGuide(){ closeMenu(); document.getElementById('guide-overlay').style.display='flex'; }
   function closeGuide(){ document.getElementById('guide-overlay').style.display='none'; }
   function playFromCode(){
     var d=decodeCode(document.getElementById('hist-code-input').value);
@@ -2267,6 +2316,19 @@
     closeHistory();
     startBoard({seed:d.seed, theme:d.theme, difficulty:d.difficulty, C:d.C, R:d.R});
   }
+
+  var menuDialog=document.getElementById('menu-dialog'), menuButton=document.getElementById('btn-menu');
+  function openMenu(){
+    if(!menuDialog.open) menuDialog.showModal();
+  }
+  function closeMenu(){
+    if(menuDialog.open) menuDialog.close();
+  }
+  menuButton.onclick=openMenu;
+  document.getElementById('btn-menu-close').onclick=closeMenu;
+  menuDialog.onclick=function(e){ if(e.target===menuDialog) closeMenu(); };
+  // Escape closes the active menu rather than unexpectedly exiting fullscreen.
+  menuDialog.addEventListener('cancel',function(e){ e.preventDefault(); closeMenu(); });
 
   // ---- wiring ----
   document.getElementById('btn-hint').onclick=function(){ hint(); };
@@ -2327,14 +2389,14 @@
     trackEvent('share_board');
     window.open(intent,'_blank','noopener');
   }
-  document.getElementById('btn-share').onclick=function(){ shareBoard(); };
+  document.getElementById('btn-share').onclick=function(){ closeMenu(); shareBoard(); };
   document.getElementById('btn-language').onclick=function(){
     var p=new URLSearchParams(location.search);
     if(lang==='en') p.delete('lang'); else p.set('lang','en');
     location.search=p.toString();
   };
   // CSS でも隠しているが、判定を一本化するため実行時にも弾く。
-  layoutButton.onclick=function(){ if(isCompactMobile()) setImmersive(true); };
+  layoutButton.onclick=function(){ if(isCompactMobile()) { closeMenu(); setImmersive(true); } };
   document.getElementById('btn-fs-exit').onclick=function(){ setImmersive(false); };
   document.getElementById('fs-hint').onclick=function(){ hint(); };
   window.addEventListener('popstate',function(){
@@ -2345,6 +2407,7 @@
     if(_boardUrlCleared) clearBoardUrl();
   });
   document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&menuDialog.open){ e.preventDefault(); closeMenu(); return; }
     if(e.key==='Escape'&&immersive) setImmersive(false);
   });
   document.addEventListener('fullscreenchange',function(){
