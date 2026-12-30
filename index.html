@@ -138,36 +138,54 @@
   #btn-sound[aria-pressed=false]{background:#eef1f6;color:#67758a}
   #fs-bar #btn-sound{margin-left:auto}
   #fs-bar #btn-sound + #fs-hint{margin-left:0}
-  @media(max-width:340px){
-    #brand-emoji{display:none}
-    .app-root .hdr #btn-language{padding:6px 3px;font-size:11px}
-    html:lang(en) .app-root .hdr .pill{padding:6px 3px !important}
-  }
-  @media(max-width:430px){
-    html:lang(en) #brand-emoji{display:none}
-    html:lang(en) .brand-title{font-size:15px !important}
-    html:lang(en) .pill{font-size:11px !important}
-    .app-root .hdr{column-gap:4px !important}
-    .app-root .pill{padding:6px !important}
-    #btn-language{padding:6px}
-  }
   #btn-language{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;padding:6px 9px;border-radius:10px;background:#fff;color:#0e7490;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap}
-  /* 中くらい幅まで: ヘッダーがはみ出さないよう TAKO TORI 副題を隠し、操作リンクをアイコンのみに縮める。 */
-  @media (max-width:600px){
-    .brand-sub{display:none !important}
-    /* 操作ボタンは丸ごと2行目にフル幅で回り込ませ、4等分。min-width:0 で縮められるようにして右端の切れを防ぐ。 */
-    #hdr-actions{order:9 !important;width:100% !important;margin-left:0 !important;gap:6px !important;font-size:12px !important}
-    #hdr-actions .lbl{display:inline !important}
-    #hdr-actions button{flex:1 1 0 !important;min-width:0 !important;justify-content:center !important;padding:9px 2px !important;font-size:12px !important;gap:4px !important;box-shadow:0 1px 4px rgba(0,0,0,.12) !important;overflow:hidden !important}
-    #btn-layout{display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;padding:9px 2px;border-radius:10px;background:#fff;color:#0e7490;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap;flex:1 1 0;min-width:0}
+  #brand-emoji{width:78px;height:58px;flex:none;display:flex;align-items:center;justify-content:center}
+  #brand-emoji .mochi{width:68px;height:68px;overflow:visible}
+  @media(max-width:1140px){
+    .brand-keywords,.brand-sub{display:none}
   }
-  /* スマホ: ヘッダーは1行に収める。スコア類は盤面の下へ。 */
-  @media (max-width:540px){
-    .hdr{padding:6px 8px 2px !important;gap:4px 8px !important}
-    .brand-emoji{font-size:18px !important}
-    .brand-title{font-size:18px !important}
+  /* 左の2段分を使い、モバイルの盤面には高さを残す。 */
+  @media(max-width:600px){
+    .hdr{
+      --mochi-space:clamp(52px,18vw,72px);
+      position:relative;padding:6px 8px 2px calc(var(--mochi-space) + 10px) !important;
+      gap:5px 4px !important;justify-content:space-between;
+    }
+    #brand-emoji{
+      position:absolute;left:5px;top:calc(50% + 2px - var(--mochi-space) / 2);
+      width:var(--mochi-space);height:var(--mochi-space);
+    }
+    #brand-emoji .mochi{width:92%;height:92%}
+    .brand-title{font-size:clamp(15px,4.5vw,20px) !important}
+    .hdr #btn-language{padding:7px 5px;font-size:11px}
     .pill-group{padding:3px !important}
     .pill{padding:6px 10px !important;font-size:12px !important}
+    #hdr-actions{order:9 !important;width:100% !important;margin-left:0 !important;gap:4px !important}
+    #hdr-actions button{
+      flex:1 1 0 !important;min-width:0 !important;justify-content:center !important;
+      padding:9px 2px !important;font-size:clamp(10px,2.9vw,12px) !important;
+      gap:2px !important;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12) !important;
+    }
+    #btn-layout{display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;padding:9px 2px;border-radius:10px;background:#fff;color:#0e7490;box-shadow:0 1px 4px rgba(0,0,0,.12);white-space:nowrap;flex:1 1 0;min-width:0}
+  }
+  @media(max-width:450px){
+    .pill{padding:6px !important}
+    html:lang(en) .pill{font-size:11px !important;padding:6px 3px !important}
+    html:lang(en) #brand-title{font-size:15px !important}
+    html:lang(en) #hdr-actions button{gap:1px !important;font-size:10px !important}
+  }
+  @media(max-width:380px){
+    html:lang(en) #brand-title{width:43px;text-align:center;font-size:13px !important;line-height:1.05}
+  }
+  @media(max-width:360px){
+    .hdr #brand-title{font-size:14px !important}
+    .hdr .pill{padding:6px 4px !important}
+    .hdr #btn-language{padding:6px 3px}
+    .hdr #btn-sound{width:30px}
+  }
+  @media(max-width:350px){
+    html:lang(en) .hdr .pill{font-size:10px !important;padding:6px 2px !important}
+    #hdr-actions button{gap:0 !important}
   }
   @media (max-width:480px){
     .stat-row{gap:5px !important;justify-content:center;padding:1px 8px 0 !important;}
@@ -176,9 +194,6 @@
     .stat-val{font-size:15px !important}
     .stat-row{padding-bottom:max(2px,env(safe-area-inset-bottom)) !important}
     .stat-row .ctl{padding:9px 16px !important;font-size:14px !important;min-width:88px;justify-content:center;display:inline-flex;align-items:center}
-  }
-  @media(max-width:399px){
-    html:lang(en) #hdr-actions button{font-size:10px !important;gap:1px !important;white-space:nowrap}
   }
   #play-options{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 0}
   #btn-easy{
@@ -228,18 +243,13 @@
   }
   /* フィーバーは牌の背面と画面の縁に限定する。 */
   .mochi{display:block;width:100%;height:100%;fill:url(#mochi-coral);stroke:#b93e40;pointer-events:none}
-  #brand-emoji{width:1.55em;height:1.55em;flex:none}
-  #brand-emoji .mochi{transform:scale(1.08)}
   .result-mochi{width:76px;height:74px;margin:0 auto}
   #over-overlay .mochi{--sad:1;--smile:0}
   #win-overlay .mochi,body[data-streak] .mascot{--twinkle:1}
   body[data-streak="fever1"] .mascot{fill:url(#mochi-gold);stroke:#be6716}
   body[data-streak="fever2"] .mascot,body[data-streak="fever3"] .mascot{fill:url(#mochi-rainbow);stroke:#7d358b}
   body[data-streak^="fever"] #brand-emoji{animation:none !important}
-  body[data-streak^="fever"] #brand-emoji .mochi{transform:scale(1.34)}
-  body[data-streak="fever1"]{--dance-beat:1s}
-  body[data-streak="fever2"]{--dance-beat:.943s}
-  body[data-streak="fever3"]{--dance-beat:.889s}
+  body[data-streak^="fever"] #brand-emoji .mochi{scale:1.1}
   #mochi-reels{
     position:absolute;bottom:96%;left:50%;transform:translateX(-50%);display:flex;gap:4px;
     filter:drop-shadow(0 2px 2px #43207855);
@@ -248,25 +258,33 @@
   @media(prefers-reduced-motion:no-preference){
     [data-streak="reach"] #mochi-reels .mochi:nth-child(2){animation:reel .28s linear infinite}
     #brand-emoji.jumping .mochi{animation:mochiJump .45s ease-out}
-    /* 2拍で左右にステップ。牌は当たり判定を動かさず絵柄だけ踊る。 */
+    /* 左右の重心移動、跳ね、着地を少しずらし、折り返しでも動きを止めない。 */
     body[data-streak^="fever"] :is(#brand-emoji,#board,#mochi-reels) .mochi{
-      animation:mochiDance var(--dance-beat) ease-in-out infinite;
-      transform-origin:50% 58%;
+      --size:.92;
+      transform-origin:50% 60%;
+      animation:mochiDance 1s ease-in-out -.25s infinite,
+                mochiBounce .5s ease-in-out infinite,
+                mochiSquash .5s ease-in-out -.055s infinite;
     }
-    body[data-streak^="fever"] #brand-emoji .mochi{
-      --dance-scale:1.32;
-      transform-origin:50% 46%;
-    }
+    body[data-streak^="fever"] #brand-emoji .mochi{--size:1.08}
     @keyframes mochiDance{
-      0%,50%,100%{transform:scale(var(--dance-scale,.94)) scale(1.04,.91) translateY(4%)}
-      23%{transform:scale(var(--dance-scale,.94)) translate(-3%,-5%) rotate(-13deg)}
-      73%{transform:scale(var(--dance-scale,.94)) translate(3%,-5%) rotate(13deg)}
+      0%,100%{transform:translateX(-4%) rotate(-13deg)}
+      50%{transform:translateX(4%) rotate(13deg)}
+    }
+    @keyframes mochiBounce{
+      0%,100%{translate:0 4%}
+      50%{translate:0 -6%}
+    }
+    @keyframes mochiSquash{
+      0%,100%{scale:calc(var(--size) * 1.055) calc(var(--size) * .92)}
+      42%{scale:calc(var(--size) * .965) calc(var(--size) * 1.055)}
     }
     @keyframes reel{0%{transform:translateY(-40%) scaleY(.3);opacity:0}50%{transform:none;opacity:1}100%{transform:translateY(40%) scaleY(.3);opacity:0}}
-    @keyframes mochiJump{35%{transform:translateY(-18%) scale(1.15,1.3) rotate(-9deg)}75%{transform:scale(1.3,1)}}
-  }
-  @media(max-width:600px){
-    body[data-streak^="fever"] #brand-emoji .mochi{--dance-scale:1.23;transform:scale(1.23)}
+    @keyframes mochiJump{
+      0%,100%{transform:translateY(0) rotate(0)}
+      35%{transform:translateY(-7%) rotate(-9deg)}
+      75%{transform:translateY(3%) rotate(3deg) scale(1.04,.96)}
+    }
   }
   @media(max-height:570px){.result-mochi{height:44px}#mochi-reels .mochi{width:36px;height:36px}}
   #fever-badge,#fs-fever{display:none}
@@ -677,7 +695,7 @@
           <li>線は空きマスと盤面の外側だけを通り、ほかの牌をまたぐことはできません。</li>
           <li>盤面の牌をすべて消すとクリアです。消せるペアがなくなっても、並べ替えて続けられます。</li>
         </ol>
-        <p id="fever-guide">10秒以内に次のペアを消すとコンボが続きます。10組で「TAKO FEVER」に入り、得点が3倍に。もちが紫の線で消せるペアを1組ずつ案内します。突入後は10組ごとに50%で通常に戻ります。コンボは続き、さらに10組で再突入できます。上部のスピーカーでBGMと効果音をまとめて消音できます。</p>
+        <p id="fever-guide">10秒以内に次のペアを消すとコンボが続きます。10組で「TAKO FEVER」に入り、得点が3倍に。Easyのときだけ、もちが紫の線で消せるペアを1組ずつ案内します。突入後は10組ごとに50%で通常に戻ります。コンボは続き、さらに10組で再突入できます。上部のスピーカーでBGMと効果音をまとめて消音できます。</p>
       </section>
 
       <section aria-labelledby="tips-title">
@@ -788,7 +806,7 @@
     ['meta[property="og:description"]','meta[name="twitter:description"]'].forEach(function(s){ var e=document.querySelector(s); if(e) e.content=EN.description; });
     var locale=document.querySelector('meta[property="og:locale"]'); if(locale) locale.content='en_US';
     document.getElementById('brand-title').innerHTML=EN.brand;
-    setText('fever-guide','Match another pair within 10 seconds to keep your combo going. Match 10 pairs to enter TAKO FEVER for triple points and a purple line linking one playable pair. Every 10 more pairs, Fever has a 50% chance of ending. Your combo continues, and 10 more pairs restart Fever. Tap the speaker to mute music and effects.');
+    setText('fever-guide','Match another pair within 10 seconds to keep your combo going. Match 10 pairs to enter TAKO FEVER for triple points. Only in Easy mode, a purple line connects one playable pair. Every 10 more pairs, Fever has a 50% chance of ending. Your combo continues, and 10 more pairs restart Fever. Tap the speaker to mute music and effects.');
     setText('easy-label','Auto-hint one tile per pair');
     setText('tagline',EN.tagline); setText('remaining-label',EN.remaining); setText('btn-new',EN.newGame); setText('btn-hint',EN.hint);
     setText('fs-left-label',EN.remaining);
@@ -1399,7 +1417,7 @@
       },function(){ musicLoading=false; });
       return;
     }
-    var speed=st.feverCount>=30?1.125:st.feverCount>=20?1.06:1;
+    var speed=feverSpeed();
     if(musicSource){ musicSource.playbackRate.value=speed; return; }
     var src=ctx.createBufferSource(), gain=ctx.createGain();
     src.buffer=musicBuffer;
@@ -1421,6 +1439,7 @@
     reels.setAttribute('aria-hidden','true');
     for(var i=0;i<3;i++) reels.appendChild(document.querySelector('#brand-emoji .mochi').cloneNode(true));
     callEl.prepend(reels);
+    syncMochi(reels);
     if(detail){
       var sub=document.createElement('small');
       sub.textContent=detail;
@@ -1434,12 +1453,39 @@
     clearTimeout(callTimer);
     callEl.textContent='';
     delete document.body.dataset.streak;
+    danceStart=null;
     var guide=document.getElementById('fever-guide-line');
     if(guide) guide.remove();
     boardEl.querySelectorAll('[data-linked]').forEach(function(tile){ tile.removeAttribute('data-linked'); });
     stopMusic();
     musicAfter=0;
     lastPair=false;
+  }
+  function feverSpeed(){
+    return st.feverCount>=30?1.125:st.feverCount>=20?1.06:1;
+  }
+
+  // 再描画した牌も同じ拍を引き継ぐ。アニメーション自体はブラウザに任せる。
+  var danceStart=null, danceRate=1;
+  function syncMochi(root){
+    if(danceStart==null||!root.getAnimations) return;
+    root.querySelectorAll('.mochi').forEach(function(mochi){
+      mochi.getAnimations().forEach(function(animation){
+        animation.playbackRate=danceRate;
+        animation.startTime=danceStart;
+      });
+    });
+  }
+  function setDanceTempo(){
+    var speed=feverSpeed();
+    if(!document.timeline||(danceStart!=null&&speed===danceRate)) return;
+    var now=document.timeline.currentTime;
+    // 加速する瞬間も同じポーズから続ける。
+    var elapsed=danceStart==null?0:(now-danceStart)*danceRate;
+    danceStart=now-elapsed/speed;
+    danceRate=speed;
+    syncMochi(document.getElementById('brand-emoji'));
+    syncMochi(boardEl);
   }
   function updateStreak(){
     clearTimeout(streakTimer);
@@ -1455,6 +1501,7 @@
     var stage=Math.min(3,Math.floor(combo/10));
     var label=['','TAKO FEVER','SUPER FEVER','GOD MODE'][stage];
     document.body.dataset.streak=stage?'fever'+stage:'reach';
+    if(stage) setDanceTempo();
     setText('fever-badge',stage?label+' ×3':(lang==='en'?(10-combo)+' TO FEVER':'あと'+(10-combo)+'組でFEVER'));
     setText('fs-fever',stage?'🔥 ×3':combo+'/10');
     streakTimer=setTimeout(updateStreak,left+1);
@@ -1469,7 +1516,7 @@
     var count=st.feverCount;
     if(count===10) musicAfter=Date.now()+620;
     var brand=document.getElementById('brand-emoji');
-    if(combo>1){
+    if(combo>1&&count<10){
       brand.classList.add('jumping');
       setTimeout(function(){ brand.classList.remove('jumping'); },410);
     }
@@ -1712,7 +1759,9 @@
   }
   function renderLayoutButton(){
     if(!layoutButton) return;
-    layoutButton.textContent=lang==='en'?EN.fullscreen:'⛶ 全画面';
+    var compactEnglish=lang==='en'&&window.innerWidth<=450;
+    layoutButton.textContent=lang==='en'?(compactEnglish?'⛶ Full':EN.fullscreen):'⛶ 全画面';
+    if(lang==='en') document.querySelector('#btn-guide .lbl').textContent=compactEnglish?'Guide':EN.guide;
     layoutButton.setAttribute('aria-label',lang==='en'?EN.fullscreenAria:'全画面で遊ぶ');
   }
   function applyLayoutMode(){
@@ -1779,6 +1828,7 @@
     if(on) soundButton.before(easyButton);
     else document.getElementById('play-options').appendChild(easyButton);
     document.body.classList.toggle('immersive',on);
+    if(!on) syncMochi(document.getElementById('brand-emoji'));
     applyLayoutMode();
     computeSize();
     renderBoard();
@@ -2003,7 +2053,7 @@
 
   // 画面内のペアを優先し、消去時と同じ経路を1本だけ案内する。
   function feverMove(viewport){
-    if(st.feverCount<10||st.animating||st.deadlock||st.status!=='playing'||comboLeft()<=0) return null;
+    if(!easyOn||st.feverCount<10||st.animating||st.deadlock||st.status!=='playing'||comboLeft()<=0) return null;
     // 片方をタップした直後も、同じ組を示し続ける。
     if(st.guide&&st.selectedId!=null&&[st.guide.id1,st.guide.id2].includes(st.selectedId)&&!st.hintIds.length) return st.guide;
     var top=boardEl.getBoundingClientRect().top;
@@ -2129,6 +2179,7 @@
       }
       boardEl.appendChild(svg);
     }
+    syncMochi(boardEl);
   }
 
   // ---- クリアのご褒美（今日の回数・連続日数・お祝い演出）----
